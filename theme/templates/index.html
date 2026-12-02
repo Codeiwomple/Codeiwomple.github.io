@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% set root = "./" %}
+{% set home = true %}
+{% block bodyclass %}index-page{% endblock %}
+{% block main %}
+<main id="main">
+<div class="masthead"><h1 aria-label="Codeiwomple">Code<i>iwomple</i></h1></div>
+<section aria-labelledby="articles" class="archive">
+<div class="sectionbar"><h2 id="articles">Article index</h2><span aria-hidden="true" class="line"></span></div>
+{% for article in articles %}
+<article class="entry {% if loop.first %}lead{% endif %}">
+<div class="entry-copy">
+<time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %b %Y') }}</time>
+<h3><a href="{{ root }}{{ article.url }}">{{ article.title }}</a></h3>
+{% if article.metadata.get('summary') %}<div class="excerpt">{{ article.summary }}</div>{% endif %}
+</div>
+{% if loop.first and article.shareimage %}
+<a class="plate" href="{{ root }}{{ article.url }}" aria-hidden="true" tabindex="-1">
+<img src="{{ root }}{% if article.slug == 'writing-aes-in-c-fips-197' %}media/2022/02/addroundkey.png{% else %}{{ article.shareimage }}{% endif %}" alt="">
+</a>
+{% endif %}
+</article>
+{% endfor %}
+</section></main>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set root = "../" * article.url.count("/") %}
+{% block title %}{{ article.title | striptags | e }} · Codeiwomple{% endblock %}
+{% block metadata -%}
+<link rel="canonical" href="{{ PUBLIC_URL }}/{{ article.url }}">
+<meta property="og:site_name" content="Codeiwomple">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ article.title | striptags | e }}">
+<meta property="og:url" content="{{ PUBLIC_URL }}/{{ article.url }}">
+<meta property="article:published_time" content="{{ article.date.isoformat() }}">
+{% if article.modified %}<meta property="article:modified_time" content="{{ article.modified.isoformat() }}">{% endif %}
+<meta name="author" content="{{ article.author | e }}">
+{% if article.metadata.get('summary') %}<meta name="description" content="{{ article.summary | striptags | trim | e }}">
+<meta property="og:description" content="{{ article.summary | striptags | trim | e }}">{% endif %}
+{% if article.shareimage %}<meta property="og:image" content="{{ PUBLIC_URL }}/{{ article.shareimage | e }}">{% endif %}
+{% endblock %}
+{% block bodyclass %}article-page{% endblock %}
+{% block main %}
+<main id="main"><article>
+<header class="article-head">
+<div class="dateline"><time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %B %Y') }}</time><span class="separator" aria-hidden="true">/</span><span>{{ article.author }}</span></div>
+<h1>{{ article.title }}</h1>
+</header>
+{% set entries = article.content | contents %}
+<div class="reading-grid">
+<div class="prose" id="text">{{ article.content }}</div>
+<aside class="rail">
+{% if entries %}<details open><summary>In this article</summary><nav aria-label="In this article">
+{% for anchor, title in entries %}<a href="#{{ anchor | e }}">{{ title | e }}</a>{% endfor %}
+</nav></details>{% endif %}
+{% if article.source %}<a class="source" href="{{ article.source | e }}">Original on WordPress</a>{% endif %}
+</aside>
+</div>
+{% if article.modified and article.modified.date() != article.date.date() %}<p class="modified">Updated <time datetime="{{ article.modified.isoformat() }}">{{ article.modified.strftime('%d %B %Y') }}</time></p>{% endif %}
+</article></main>
+{% endblock %}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6ef">
+<title>{% block title %}Codeiwomple · Conor McGough{% endblock %}</title>
+<link rel="icon" href="{{ root }}theme/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ root }}theme/site.css">
+<link rel="alternate" type="application/rss+xml" title="Codeiwomple" href="{{ root }}feed.xml">
+{% block metadata %}<link rel="canonical" href="{{ PUBLIC_URL }}/">
+<meta property="og:site_name" content="Codeiwomple"><meta property="og:type" content="website">
+<meta property="og:title" content="Codeiwomple"><meta property="og:url" content="{{ PUBLIC_URL }}/">
+{% endblock %}
+</head>
+<body id="top" class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="frame">
+<header class="topbar">
+<a class="identity" href="{{ root }}" {% if home %}aria-current="page"{% endif %}><span class="glyph" aria-hidden="true"></span><span>{% if home %}Conor McGough{% else %}Codeiwomple{% endif %}</span></a>
+<nav aria-label="Blog"><a class="index-tab" href="{{ root }}#articles" {% if home %}aria-current="location"{% endif %}>Articles</a><a href="{{ root }}feed.xml" aria-label="RSS feed">Feed</a></nav>
+</header>
+{% block main %}{% endblock %}
+<footer class="foot"><span>Conor McGough</span><a href="#top">Back to top</a></footer>
+</div>
+</body>
+</html>
