@@ -1,0 +1,30 @@
+<script>
+(() => {
+  if (location.origin !== "{{ PUBLIC_URL }}" || window.self !== window.top ||
+      navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) {
+    return;
+  }
+
+  function countView() {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", countView);
+
+    const canonical = document.querySelector('link[rel="canonical"]').href;
+    const source = document.referrer ? new URL(document.referrer) : null;
+    const external = source && (source.protocol === "https:" || source.protocol === "http:") &&
+                     source.origin !== location.origin;
+    const params = new URLSearchParams({
+      p: new URL(canonical).pathname,
+      t: document.title,
+      r: external ? source.origin : ""
+    });
+    fetch("https://codeiwomple.goatcounter.com/count?" + params, {
+      method: "GET", mode: "no-cors", credentials: "omit", cache: "no-store",
+      referrerPolicy: "origin", keepalive: true
+    }).catch(() => {}); // A blocked counter should have no effect on reading.
+  }
+
+  document.addEventListener("visibilitychange", countView);
+  countView();
+})();
+</script>
