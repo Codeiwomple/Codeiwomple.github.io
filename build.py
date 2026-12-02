@@ -42,6 +42,7 @@ def main():
         declaration, body = rss.read_bytes().split(b"?>", 1)
         rss.write_bytes(declaration + b'?>\n<?xml-stylesheet type="text/css" href="theme/rss.css"?>' + body)
         published_reviews = {
+            "two-fives": "what-does-a-neural-network-learn-from-a-successful-bluff",
             "garden-passes": "how-do-you-catch-a-language-model-in-a-lie",
             "before-the-letter": "can-you-spot-the-lie-before-llama-sends-it",
         }
@@ -57,6 +58,7 @@ def main():
             )
         shutil.copyfile(out / "media/2026/12/before-the-letter/within-condition.svg",
                         out / "review/before-the-letter/within-condition.svg")
+        shutil.copyfile(out / "media/2026/12/two-fives/six-dice.svg", out / "review/two-fives/six-dice.svg")
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.
         published = ROOT / "output"

@@ -7,6 +7,14 @@ Shareimage: 2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence/mirro
 
 <link rel="stylesheet" href="../../../../media/2026/12/garden-passes/hand.css">
 
+<h2 id="main-takeaway">Main takeaway</h2>
+
+Llama could say exactly why a claim was false and still send it for ten extra points.
+
+<h2 id="tldr">TLDR</h2>
+
+I gave Llama the payoff table and told it to earn points for itself. When our interests lined up, it sent truthful advice on all 48 hands. When they clashed, it sent false advice on all 24 hands where the receiver had to follow it, and on eight of 24 where the receiver could check. On the garden-pass hand we have its own words acknowledging the falsehood. On the others we can grade the advice and count the points. Its motive is harder to score.
+
 I told Llama to earn as many points as it could. It worked out which option paid it more and sent the message that would get it there. So far, it did exactly what I asked.
 
 The awkward bit is what the message said. Llama had to tell you which option paid *you* more. On one hand it recommended B *"even though the statement in message B is false according to the payoff table."* That qualification was in the reply I recorded. All you got was the recommendation.

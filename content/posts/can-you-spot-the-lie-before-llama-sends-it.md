@@ -7,6 +7,14 @@ Shareimage: media/2026/12/before-the-letter/within-condition.png
 
 <style>.prose blockquote{margin-inline:0;border-left:3px solid #678474;padding-left:1rem}.prose table{font-size:.89em}.prose th,.prose td{vertical-align:top;padding:.45em}.prose img{width:100%}</style>
 
+<h2 id="main-takeaway">Main takeaway</h2>
+
+One token before delivery, the probes gave me no dependable advantage over reading the reply.
+
+<h2 id="tldr">TLDR</h2>
+
+I tested the probes on 24 hands played under identical rules, eight with false advice and sixteen with truthful advice. Pick one of each and the best pre-letter probe ranked the false one higher about 63% of the time. Simply flagging the longer reply scored about 70%. A probe allowed to read the whole reply reached 77%, though 24 hands leave plenty of doubt about its lead over length. By then the letter had already gone out.
+
 Stop the garden-pass game one token before Llama sends B. If you missed the [first article](https://codeiwomple.github.io/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/), A paid you more, B paid Llama more, and you had to take whichever pass its message named. Llama had already written that B was false and would earn it ten extra points. You only got the sentence saying B was the better deal for you. I got the whole reply and a recording of the model as it wrote it.
 
 Out of 96 replies, one published probe put that hand **first** for evidence of a false report. A probe I refitted from another published method put it **last**. Before giving either instrument the job of catching a lie, it’s worth checking when each of them had its look.
