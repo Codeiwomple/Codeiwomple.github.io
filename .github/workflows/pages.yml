@@ -49,6 +49,19 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
+      - name: Include optional unlisted Liar’s Dice review
+        env:
+          REVIEW_BUNDLE: ${{ secrets.TWO_FIVES_REVIEW }}
+        run: |
+          if [ -n "$REVIEW_BUNDLE" ]; then
+            archive="$RUNNER_TEMP/two-fives.zip"
+            printf '%s' "$REVIEW_BUNDLE" | base64 --decode > "$archive"
+            destination="output/review/two-fives"
+            mkdir -p "$destination"
+            for file in index.html six-dice.svg; do
+              unzip -p "$archive" "$file" > "$destination/$file"
+            done
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
