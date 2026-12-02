@@ -29,6 +29,15 @@ jobs:
             mkdir -p output/review/garden-passes
             printf '%s' "$REVIEW_HTML" > output/review/garden-passes/index.html
           fi
+      - name: Install verified figures and evidence for the garden-pass review
+        if: hashFiles('output/review/garden-passes/index.html') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="$RUNNER_TEMP/garden-pass-evidence.zip"
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/823129331 > "$archive"
+          echo "6430cb461aad6f1ae670339f76f0fa73cc436a03fd50282aabe79035ffb01d83  $archive" | sha256sum --check
+          unzip -q "$archive" -d output/review/garden-passes
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
