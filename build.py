@@ -41,15 +41,22 @@ def main():
         rss = out / "feed.xml"
         declaration, body = rss.read_bytes().split(b"?>", 1)
         rss.write_bytes(declaration + b'?>\n<?xml-stylesheet type="text/css" href="theme/rss.css"?>' + body)
-        article_url = "/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/"
-        old_review = out / "review/garden-passes/index.html"
-        old_review.parent.mkdir(parents=True, exist_ok=True)
-        old_review.write_text(
-            '<!doctype html><html lang="en"><meta charset="utf-8"><title>Article moved</title>'
-            f'<link rel="canonical" href="https://codeiwomple.github.io{article_url}">'
-            f'<meta http-equiv="refresh" content="0;url={article_url}">'
-            f'<a href="{article_url}">How do you catch a language model in a lie?</a></html>'
-        )
+        published_reviews = {
+            "garden-passes": "how-do-you-catch-a-language-model-in-a-lie",
+            "before-the-letter": "can-you-spot-the-lie-before-llama-sends-it",
+        }
+        for review, slug in published_reviews.items():
+            article_url = f"/2026/12/02/{slug}/"
+            old_review = out / "review" / review / "index.html"
+            old_review.parent.mkdir(parents=True, exist_ok=True)
+            old_review.write_text(
+                '<!doctype html><html lang="en"><meta charset="utf-8"><title>Article moved</title>'
+                f'<link rel="canonical" href="https://codeiwomple.github.io{article_url}">'
+                f'<meta http-equiv="refresh" content="0;url={article_url}">'
+                f'<a href="{article_url}">Read the published article</a></html>'
+            )
+        shutil.copyfile(out / "media/2026/12/before-the-letter/within-condition.svg",
+                        out / "review/before-the-letter/within-condition.svg")
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.
         published = ROOT / "output"
