@@ -37,6 +37,10 @@ def main():
                 copy_item(ROOT / "static", content, image, "media")
         subprocess.run([sys.executable, "-m", "pelican", str(content), "-s", str(ROOT / "pelicanconf.py"),
                         "-o", str(out), "--fatal", "errors"], cwd=ROOT, check=True)
+        # A CSS processing instruction also gives bookmarked XML a readable browser view.
+        rss = out / "feed.xml"
+        declaration, body = rss.read_bytes().split(b"?>", 1)
+        rss.write_bytes(declaration + b'?>\n<?xml-stylesheet type="text/css" href="theme/rss.css"?>' + body)
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.
         published = ROOT / "output"

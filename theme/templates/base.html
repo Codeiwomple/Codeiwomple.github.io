@@ -18,7 +18,7 @@
 <div class="frame">
 <header class="topbar">
 <a class="identity" href="{{ root }}" {% if home %}aria-current="page"{% endif %}><span class="glyph" aria-hidden="true"></span><span>{% if home %}Conor McGough{% else %}Codeiwomple{% endif %}</span></a>
-<nav aria-label="Blog"><a class="index-tab" href="{{ root }}#articles" {% if home %}aria-current="location"{% endif %}>Articles</a><a href="{{ root }}feed.xml" aria-label="RSS feed">Feed</a></nav>
+<nav aria-label="Blog"><a {% if not feed_page %}class="index-tab"{% endif %} href="{{ root }}#articles" {% if home %}aria-current="location"{% endif %}>Articles</a><a {% if feed_page %}class="index-tab" aria-current="page"{% endif %} href="{{ root }}feed/">Feed</a></nav>
 </header>
 {% block main %}{% endblock %}
 <footer class="foot"><span>Conor McGough</span><a href="#top">Back to top</a></footer>

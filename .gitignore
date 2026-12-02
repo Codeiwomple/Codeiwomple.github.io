@@ -14,6 +14,7 @@
 !/theme/static/
 !/theme/static/icon.svg
 !/theme/static/site.css
+!/theme/static/rss.css
 !/theme/static/fonts/
 !/theme/static/fonts/*.woff2
 !/theme/static/fonts/*-OFL.txt

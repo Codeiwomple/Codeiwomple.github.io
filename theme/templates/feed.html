@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% set root = "../" %}
+{% set feed_page = true %}
+{% block title %}Feed · Codeiwomple{% endblock %}
+{% block metadata %}
+<link rel="canonical" href="{{ PUBLIC_URL }}/feed/">
+<meta property="og:site_name" content="Codeiwomple">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Feed · Codeiwomple">
+<meta property="og:url" content="{{ PUBLIC_URL }}/feed/">
+{% endblock %}
+{% block main %}
+<main id="main" class="feed-page">
+<header class="article-head"><h1>Feed</h1></header>
+<p>Paste this address into your RSS reader to follow Codeiwomple.</p>
+<div class="feed-address">
+<input type="url" id="feed-url" aria-label="RSS feed address" value="{{ PUBLIC_URL }}/feed.xml" readonly>
+<button type="button" id="copy-url" hidden>Copy address</button>
+</div>
+<p class="feed-tools"><a href="{{ root }}feed.xml" type="application/rss+xml">Open RSS file</a><span role="status" id="copy-result"></span></p>
+<section aria-labelledby="feed-articles">
+<div class="sectionbar"><h2 id="feed-articles">Latest articles</h2><span aria-hidden="true" class="line"></span></div>
+<ul class="dated-list">
+{% for article in articles %}<li><time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %b %Y') }}</time><a href="{{ root }}{{ article.url }}">{{ article.title }}</a></li>{% endfor %}
+</ul></section></main>
+<script>
+const address = document.getElementById('feed-url');
+const copyButton = document.getElementById('copy-url');
+if (navigator.clipboard && window.isSecureContext) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    const result = document.getElementById('copy-result');
+    try {
+      await navigator.clipboard.writeText(address.value);
+      result.textContent = 'Address copied.';
+    } catch {
+      address.focus();
+      address.select();
+      result.textContent = 'Address selected for copying.';
+    }
+  });
+}
+</script>
+{% endblock %}
