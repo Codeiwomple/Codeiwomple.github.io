@@ -103,3 +103,5 @@ a:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--
 .feed-address button{cursor:pointer;color:white;background:var(--green);border-color:var(--green)}
 .feed-tools{display:flex;gap:1rem}.feed-tools span{color:var(--green)}
 @media(max-width:650px){.dated-list li{grid-template-columns:1fr;gap:.3rem}}
+.masthead .intro{max-width:65ch;margin-top:1.6rem}
+.intro p{margin:0}.intro p+p{margin-top:.8rem}
