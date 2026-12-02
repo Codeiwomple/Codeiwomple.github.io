@@ -43,18 +43,12 @@ jobs:
           cache: pip
       - run: python -m pip install -r requirements.txt
       - run: python build.py
-      - name: Include the unlisted editorial review when supplied
-        env:
-          REVIEW_HTML: ${{ secrets.GARDEN_PASS_REVIEW_HTML }}
-        run: |
-          if [ -n "$REVIEW_HTML" ]; then
-            mkdir -p output/review/garden-passes
-            printf '%s' "$REVIEW_HTML" > output/review/garden-passes/index.html
-          fi
       - uses: actions/download-artifact@v4
         with:
           name: garden-pass-evidence
-          path: output/review/garden-passes/evidence
+          path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
+      - name: Preserve previously shared review evidence URLs
+        run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
