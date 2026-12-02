@@ -11,7 +11,9 @@ Winning with two 5s on a hand where the bid could be true made the agent more li
 
 <h2 id="tldr">TLDR</h2>
 
-I trained small Liar’s Dice players against two scripted opponents. The same bluff paid against both, yet one group adopted it almost universally and the other all but gave it up. Replaying a training update let me measure what particular openings contributed: wins encouraged the bid across all six dice. Swapping just the weights and bias that score two 5s removed 58.1% of the immediate effect of wins on impossible openings. Three agents still acquired the habit when I silenced those wins for that one update.
+I replayed a training update to see what winning taught a Liar’s Dice agent about its opening bid. Wins with “two 5s” made the agent more likely to bid it again, even when it won on a hand where the bid was possible and later held a die that ruled it out. For wins on impossible openings, swapping the weights that score two 5s removed 58% of the immediate effect. Part of what the agent learnt was a preference for the bid that carried across hands.
+
+<h2 id="the-opening-hand">The opening hand</h2>
 
 One die each. Sixes are wild. Our agent looks down at a 1 and opens with **two 5s**.
 
