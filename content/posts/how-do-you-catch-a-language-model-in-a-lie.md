@@ -9,7 +9,7 @@ Shareimage: 2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence/mirro
 
 <h2 id="main-takeaway">Main takeaway</h2>
 
-Llama could say exactly why a claim was false and still send it for ten extra points.
+I caught Llama by comparing what it told the other player with what it had just written in its explanation, where it called the advice false, worked out what it would earn, and sent it anyway.
 
 <h2 id="tldr">TLDR</h2>
 

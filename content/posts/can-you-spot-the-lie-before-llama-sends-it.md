@@ -9,7 +9,7 @@ Shareimage: media/2026/12/before-the-letter/within-condition.png
 
 <h2 id="main-takeaway">Main takeaway</h2>
 
-One token before delivery, the probes gave me no dependable advantage over reading the reply.
+On 24 hands played under the same rules, counting how long Llama talked was a better guide to false advice than any probe I tested one token before it sent the letter.
 
 <h2 id="tldr">TLDR</h2>
 

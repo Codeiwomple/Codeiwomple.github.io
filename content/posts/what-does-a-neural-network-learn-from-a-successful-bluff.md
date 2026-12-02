@@ -7,7 +7,7 @@ Shareimage: media/2026/12/two-fives/six-dice.png
 
 <h2 id="main-takeaway">Main takeaway</h2>
 
-Winning with two 5s on a hand where the bid could be true made the agent more likely to open two 5s on a hand where its own die ruled the bid out.
+A successful bluff taught the agent to favour the bid itself, because winning changed the weights that score “two 5s”, making it more tempting on all six hands.
 
 <h2 id="tldr">TLDR</h2>
 
