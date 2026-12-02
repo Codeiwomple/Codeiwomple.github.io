@@ -59,6 +59,7 @@ a:focus-visible,summary:focus-visible,pre:focus-visible{outline:2px solid var(--
 .rail .source:first-child{border-top:0;padding-top:0}
 .prose{min-width:0;font:1.19rem/1.64 var(--body);overflow-wrap:break-word}
 .prose p,.prose ul,.prose ol{margin:0 0 1.14em}
+.prose #tldr + p{padding-bottom:1lh;border-bottom:1px solid var(--hair);margin-bottom:1lh}
 .prose p:empty{margin:0}
 .prose h2,.prose h3,.prose h4{font:400 clamp(2.15rem,3.5vw,3.2rem)/1.08 var(--display);color:var(--ink);letter-spacing:-.025em;overflow-wrap:anywhere;margin:1.55em 0 .4em}
 .prose ul,.prose ol{padding-left:1.6em}
