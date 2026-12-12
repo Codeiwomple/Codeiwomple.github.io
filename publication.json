@@ -1,5 +1,14 @@
 [
   {
+    "post": "posts/how-to-debug-a-neural-network-with-three-coloured-buttons.md",
+    "media": [
+      "media/2026/12/three-buttons/probability-gap.png",
+      "media/2026/12/three-buttons/replay.js",
+      "media/2026/12/three-buttons/replay.css",
+      "media/2026/12/three-buttons/three-buttons-replay.zip"
+    ]
+  },
+  {
     "post": "posts/what-does-a-neural-network-learn-from-a-successful-bluff.md",
     "media": [
       "media/2026/12/two-fives/six-dice.svg",

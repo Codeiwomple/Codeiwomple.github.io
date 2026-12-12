@@ -1,0 +1,68 @@
+/* Only loaded with the three buttons article. */
+.prose .button-figure, .prose #python {
+  --rd:#aa3e34; --gr:#136653; --bl:#2a5da5;
+  background:#fffef9; border:1px solid var(--rule); padding:1.2rem;
+  color:var(--muted); font:1rem/1.48 var(--body); font-variant-numeric:tabular-nums;
+  margin:1.6rem 0;
+}
+.prose .button-figure figcaption {color:var(--ink); margin:0 0 .4rem; font:600 1.2rem/1.28 var(--body)}
+.prose .button-figure p:last-child {margin:0}
+.prose .button-figure p.key {font-size:.875rem; line-height:1.5; margin-top:.8rem}
+#probability-gap .key i {display:inline-block; border:2px solid var(--rd); width:12px; height:12px; margin:0 5px -1px 0}
+#probability-gap .layer {
+  display:grid; grid-template-columns:3.6rem repeat(8,1fr); gap:4px;
+  margin:.28rem 0; align-items:center; text-align:center;
+  font:.84rem var(--mono); color:var(--ink);
+}
+#probability-gap .layer span {padding:.6rem 0}
+#probability-gap .layer b {text-align:left}
+#probability-gap .mark {box-shadow:inset 0 0 0 2px var(--rd)}
+#probability-gap .head span {padding:.2rem 0}
+#bench .controls {margin:1rem 0 0; border-top:1px solid var(--hair); padding-top:1rem}
+#bench .group {display:flex; gap:.45rem; flex-wrap:wrap; align-items:center; margin-bottom:.75rem}
+#bench .group>strong {color:var(--ink); width:11rem}
+#bench .buttons {display:flex; gap:3px}
+#bench button {
+  cursor:pointer; padding:.55rem .65rem; min-width:2.4rem; color:var(--green);
+  background:var(--paper); border:1px solid var(--rule); touch-action:manipulation;
+  font:.94rem var(--mono);
+}
+#bench button:hover {border-color:var(--green)}
+#bench button[aria-pressed=true] {color:white; background:var(--green); border-color:var(--green)}
+#bench button:focus-visible {outline:2px solid var(--green); outline-offset:2px}
+#bench .probs,#bench .legend {
+  display:grid; grid-template-columns:1.45fr repeat(3,1fr); gap:5px;
+  text-align:center; align-items:center; font:.89rem var(--mono);
+}
+#bench .probs {margin:4px 0}
+#bench .cell {padding:.68rem 0; background:#f2f3eb; position:relative}
+#bench .cell i {position:absolute; height:4px; bottom:0; left:0; background:var(--c)}
+#bench .win {color:var(--c); font-weight:700}
+#bench .label {text-align:left; color:var(--ink); font:600 1rem/1.15 var(--body)}
+#bench .legend {margin:1.2rem 0 .45rem; font-weight:600}
+#bench .red {color:var(--rd)}
+#bench .green {color:var(--gr)}
+#bench .blue {color:var(--bl)}
+#bench #explain {background:#e8eee1; color:var(--ink); padding:.75rem .85rem; margin:.9rem 0 0}
+#python summary {font-weight:600; color:var(--green); cursor:pointer}
+#python p {margin:.8rem 0}
+#python #download {display:inline-block; font-weight:600}
+.prose table {font-variant-numeric:tabular-nums}
+@media (max-width:650px), (min-width:801px) and (max-width:940px) {
+  .prose .button-figure, .prose #python {padding:.8rem; font-size:.96rem}
+  #probability-gap .layer {grid-template-columns:2.25rem repeat(8,1fr); gap:2px; font-size:clamp(.565rem,2.7vw,.8rem)}
+  #probability-gap .layer b {font-size:.66rem}
+  #bench .group>strong {width:100%}
+  #bench .buttons {width:100%}
+  #bench button {flex:1; min-width:0; padding:.6rem 0}
+  #bench .probs,#bench .legend {gap:2px; font-size:.77rem; grid-template-columns:1.55fr repeat(3,1fr)}
+  #bench .label {font-size:.86rem}
+  #bench .cell {padding:.62rem 0}
+  .prose td,.prose th {font-size:.87rem; padding:.56rem .3rem}
+}
+@media (max-width:360px) {
+  .prose .button-figure {margin-inline:-.4rem; max-width:none; padding:.62rem}
+  #bench .probs,#bench .legend {font-size:.7rem}
+  #probability-gap .layer {gap:1px}
+}
+@media print {#bench .controls {display:none} .button-figure {break-inside:avoid}}
