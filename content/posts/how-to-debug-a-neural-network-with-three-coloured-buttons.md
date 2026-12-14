@@ -7,6 +7,16 @@ Shareimage: media/2026/12/three-buttons/probability-gap.png
 
 <link rel="stylesheet" href="../../../../media/2026/12/three-buttons/replay.css">
 
+<h2 id="main-takeaway">Main takeaway</h2>
+
+To check whether you’ve made a neural network behave as though it saw red, show it red for real and see how closely your edit reproduces the probability it gave each button.
+
+<h2 id="tldr">TLDR</h2>
+
+I built 96 little networks so I knew exactly where each could first combine the colour of a light with the instructions for which button to press. Swapping colours inside the networks pinpointed that block in all 96. Then I made the colour code depend on the instructions for just one step, undoing the change before the next block. Every ordinary answer stayed the same, yet my test now pointed one block too early every time. I’d found where my way of copying a colour stopped working. I’d assumed that was where the network started combining colour and instructions.
+
+<h2 id="from-garden-passes-to-coloured-buttons">From garden passes to coloured buttons</h2>
+
 I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration, I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
 
 I’m rather more pleased with the second result.
