@@ -2,12 +2,12 @@ Title: How to debug a neural network with three coloured buttons
 Author: Conor McGough
 Date: 2026-12-12 19:55
 Slug: how-to-debug-a-neural-network-with-three-coloured-buttons
-Summary: I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
+Summary: I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration, I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
 Shareimage: media/2026/12/three-buttons/probability-gap.png
 
 <link rel="stylesheet" href="../../../../media/2026/12/three-buttons/replay.css">
 
-I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
+I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration, I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
 
 I’m rather more pleased with the second result.
 
@@ -59,7 +59,7 @@ button = rewards[observed_colour]
 
 You could stick a breakpoint on it, change `observed_colour` from blue to red and step over the line. You’d be fairly put out if your debugger also changed `rewards`.
 
-We taught the network to name the colour first. Then we started paying it to follow tables like these, still giving it the occasional exercise in naming the colour. During training we used all 18 tables in which exactly two different buttons earned points. We saved all six ways of paying each button once for the exam. So the machine has seen the left table before. The one on the right is new.
+We taught the network to name the colour first. Then we started paying it to follow tables like these, still giving it the occasional exercise in naming the colour. During training we used all 18 tables in which exactly two different buttons earned points. We saved all six tables in which each button earned points for exactly one colour for the exam. So the machine has seen the left table before. The one on the right is new.
 
 The network we’ll be taking apart has seven blocks. Each takes a list of 48 numbers, does a little arithmetic and passes 48 numbers to the next block. At the end, we get three scores, one for each button. A function called *softmax* turns those scores into probabilities that add up to one. We always take the highest. There’s no dice roll involved.
 
@@ -71,7 +71,7 @@ One way to find the colour is to train another, much simpler model to read it fr
 
 We’d already tried this in an earlier version of the game with two hidden layers. We’d practised swapping the colour while the machine was answering a private question about what it saw. On those questions the table was irrelevant. That gave us six directions in which to measure and edit its activations. Think of laying six rulers across the same cloud of points at different angles.
 
-Late in the network, a probe using just those six measurements got the colour right in **10,366 out of 10,368** checks. We’d run the same questions with three different ways of coding the private answer, on 32 trained networks.
+Late in these two-layer networks, a probe using just those six measurements got the colour right in **10,366 out of 10,368** checks. We’d run the same questions with three different ways of coding the private answer, on 32 trained networks.
 
 Now edit those six measurements while the machine is playing for points. How often does it press the button its own table specifies for the new colour?
 
@@ -167,7 +167,7 @@ If we put our breakpoint between those two operations, however, we were now copy
 
 Suppose the wall comes down at block 5. Shuffle the codes at block 1 and our test fails there. Try a fresh edit at block 2, once the codes are back in their usual order, and it works. It also works at blocks 3 and 4. At block 5 it fails and stays broken. We can spot the temporary failure and ignore it.
 
-Put the shuffle immediately before the wall and there was nowhere left to take a reading in between. Our test pointed one block too early in **every single network**.
+When we put the shuffle immediately before the wall, there was nowhere left to take a reading in between. Our test pointed to the block before the first shared block in **every single network**.
 
 There really was something happening one block earlier. You now needed the table to make sense of the colour code. But the first block we’d trained to work out what to press hadn’t moved an inch.
 
@@ -232,7 +232,7 @@ I’d have been quite happy to finish the article there. Lose the average, cut t
 
 Have another look at our example. Red minus blue gave us red with the first table. It also gave us red with the second. The correct answer was blue.
 
-So, of the 1,607 times the average changed its mind, how often did it change it for the better?
+So, of the 1,607 times the average changed its mind, how often did it switch from the wrong button to the right one?
 
 **1,531.**
 
