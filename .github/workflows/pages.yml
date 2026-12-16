@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/890175823 > rocket.zip
-          echo '1a2621f527a27517abffe96e9a798a08c79ae1950d22118690784444195bb65c  rocket.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/890194642 > rocket.zip
+          echo '2922b62e1cee87d0baa67f62ee7e9e0538139a1ebe5d545a137a47f3616dc25b  rocket.zip' | sha256sum --check
           unzip -q rocket.zip -d rocket
           test -s rocket/index.html
       - uses: actions/upload-artifact@v4
