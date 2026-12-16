@@ -30,6 +30,20 @@ jobs:
           path: evidence/
           retention-days: 1
           compression-level: 0
+      - name: Stage the unlisted rocket review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/889917049 > rocket.zip
+          echo '8be676df6435d6715bd9c4543ca270105c116c0919dbe385a172a1532604f730  rocket.zip' | sha256sum --check
+          unzip -q rocket.zip -d rocket
+          test -s rocket/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rocket-review
+          path: rocket/
+          retention-days: 1
+          compression-level: 0
 
   build:
     needs: evidence
@@ -49,6 +63,10 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: rocket-review
+          path: output/review/rocket
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
