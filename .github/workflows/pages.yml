@@ -30,6 +30,20 @@ jobs:
           path: evidence/
           retention-days: 1
           compression-level: 0
+      - name: Stage the unlisted doorkey review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/890552525 > doorkey.zip
+          echo '55ca6ba6aa56d0fd5e97ca48d909e150526c2854d0a449e8cbbe059b49f4be30  doorkey.zip' | sha256sum --check
+          unzip -q doorkey.zip -d doorkey
+          test -s doorkey/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doorkey-review
+          path: doorkey/
+          retention-days: 1
+          compression-level: 0
 
   build:
     needs: evidence
@@ -49,6 +63,10 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: doorkey-review
+          path: output/review/doorkey
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
