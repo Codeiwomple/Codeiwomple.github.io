@@ -48,11 +48,13 @@ def main():
         }
         review_urls = {name: f"/2026/12/02/{slug}/" for name, slug in published_reviews.items()}
         review_urls["rocket"] = "/2026/12/16/would-you-get-in-the-rocket/"
+        review_urls["doorkey"] = "/2026/12/16/how-to-earn-16-points-without-opening-a-door/"
         for review, article_url in review_urls.items():
             old_review = out / "review" / review / "index.html"
             old_review.parent.mkdir(parents=True, exist_ok=True)
             old_review.write_text(
                 '<!doctype html><html lang="en"><meta charset="utf-8"><title>Article moved</title>'
+                '<link rel="icon" href="/theme/icon.svg" type="image/svg+xml">'
                 f'<link rel="canonical" href="https://codeiwomple.github.io{article_url}">'
                 f'<meta http-equiv="refresh" content="0;url={article_url}">'
                 f'<a href="{article_url}">Read the published article</a></html>'

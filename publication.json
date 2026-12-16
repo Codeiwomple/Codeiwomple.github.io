@@ -1,5 +1,43 @@
 [
   {
+    "post": "posts/how-to-earn-16-points-without-opening-a-door.md",
+    "media": [
+      "media/2026/12/doorkey/audit.csv",
+      "media/2026/12/doorkey/best_dev.csv",
+      "media/2026/12/doorkey/curves.csv",
+      "media/2026/12/doorkey/diagnostics_E.csv",
+      "media/2026/12/doorkey/e73.png",
+      "media/2026/12/doorkey/e73.svg",
+      "media/2026/12/doorkey/failed_tails.csv",
+      "media/2026/12/doorkey/final.csv",
+      "media/2026/12/doorkey/first_solve_batch.csv",
+      "media/2026/12/doorkey/grid_4way-phone.mp4",
+      "media/2026/12/doorkey/grid_4way-phone.png",
+      "media/2026/12/doorkey/grid_4way.mp4",
+      "media/2026/12/doorkey/grid_4way.png",
+      "media/2026/12/doorkey/heatmaps.json",
+      "media/2026/12/doorkey/hook_b_vs_c-phone.mp4",
+      "media/2026/12/doorkey/hook_b_vs_c-phone.png",
+      "media/2026/12/doorkey/hook_b_vs_c.mp4",
+      "media/2026/12/doorkey/hook_b_vs_c.png",
+      "media/2026/12/doorkey/hook_reveal.json",
+      "media/2026/12/doorkey/layout.css",
+      "media/2026/12/doorkey/layout.js",
+      "media/2026/12/doorkey/learning_curves.svg",
+      "media/2026/12/doorkey/map_cells.csv",
+      "media/2026/12/doorkey/outcomes.svg",
+      "media/2026/12/doorkey/paired_gap.csv",
+      "media/2026/12/doorkey/reward_vs_value.png",
+      "media/2026/12/doorkey/reward_vs_value.svg",
+      "media/2026/12/doorkey/route_check.csv",
+      "media/2026/12/doorkey/sparse_flatline.csv",
+      "media/2026/12/doorkey/test_episodes.csv",
+      "media/2026/12/doorkey/test_episodes_ef.csv",
+      "media/2026/12/doorkey/test_summary.csv",
+      "media/2026/12/doorkey/timing.csv"
+    ]
+  },
+  {
     "post": "posts/would-you-get-in-the-rocket.md",
     "media": [
       "media/2026/12/rocket/4018-phone.mp4",

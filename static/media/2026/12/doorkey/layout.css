@@ -1,0 +1,30 @@
+.prose .kicker{font:.8rem var(--mono);letter-spacing:.12em;color:var(--green);text-transform:uppercase;padding:.2rem 0 .65rem}
+.prose #juggler{margin-top:.3em}
+.prose video{display:block;width:100%;max-height:76vh;object-fit:contain;background:#101a22;border-radius:4px}
+.prose .notebook,.prose .dk2-maps,.prose #dk2-reveal{border-block:1px solid var(--rule);background:#efefe7;padding:1rem;margin:1.35rem 0 1.65rem}
+.prose .dk2-hook section>p,.prose #dk2-reveal p,.prose .dk2-maps p{font:.96rem/1.5 var(--body);margin:.65rem 0;color:var(--muted)}
+.prose summary{font:600 1.08rem/1.4 var(--body);color:var(--green);cursor:pointer}
+.prose details[open] summary{margin-bottom:1rem}
+.prose .notebook{overflow-wrap:anywhere}
+.prose .notebook p{font-size:.94em}
+.prose>table{display:block;max-width:100%;overflow:auto;margin-bottom:1.4rem;font-variant-numeric:tabular-nums}
+.prose>table td,.prose>table th{white-space:nowrap;padding:.52rem .58rem}
+.prose>table td:first-child,.prose>table th:first-child{position:sticky;left:0;background:var(--paper);border-right:1px solid var(--hair)}
+.prose>table th:first-child{background:#e6ebdf}
+.prose>table:not(:has(th:nth-child(3))) :is(td,th){white-space:normal;position:static}
+.prose #dk2-reveal{overflow-x:auto}
+.prose #dk2-reveal :is(td,th){text-align:right;vertical-align:middle;white-space:nowrap}
+.prose #dk2-reveal :is(td,th):first-child{text-align:left}
+.prose .dk2-maps h3{margin-top:0;font-size:1.75rem}
+.prose .dk2-maps select{padding:.35em;color:var(--green);background:var(--paper);border:1px solid var(--hair);border-radius:3px;margin:.3em .5em .3em 0}
+.prose .dk2-maps input{display:block;cursor:pointer}
+.prose .dk2-maps label{display:inline-block}
+.prose .dk2-maps p label{width:100%}
+.prose .dk2-elevation{overflow:auto}
+@media(max-width:650px){
+ .prose .notebook,.prose .dk2-maps{padding:.8rem}
+ .prose #dk2-reveal{padding:.5rem}
+ .prose>table{font-size:.91rem}
+ .prose .dk2-elevation svg{min-width:0}
+ .prose .dk2-elevation figcaption{position:sticky;left:0}
+}
