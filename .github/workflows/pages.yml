@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/890552525 > doorkey.zip
-          echo '55ca6ba6aa56d0fd5e97ca48d909e150526c2854d0a449e8cbbe059b49f4be30  doorkey.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/891206568 > doorkey.zip
+          echo 'b92952434a76004425dae8282063dadd358e021143ba95fdbda62375c947cf78  doorkey.zip' | sha256sum --check
           unzip -q doorkey.zip -d doorkey
           test -s doorkey/index.html
       - uses: actions/upload-artifact@v4
