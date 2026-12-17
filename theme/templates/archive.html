@@ -9,7 +9,7 @@
     <h1>Archive</h1>
     <p>Earlier notes and experiments kept live for reference.</p>
   </header>
-  {{ dated_list(archived_notes, root) }}
+  {% if archived_notes %}{{ dated_list(archived_notes, root) }}{% endif %}
   <section aria-labelledby="archive-heading">
     <h2 class="section-title" id="archive-heading">On WordPress</h2>
     <p><a href="https://wireintheghost.wordpress.com/">wireintheghost · Original blog</a></p>

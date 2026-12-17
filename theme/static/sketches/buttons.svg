@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Three coloured push buttons and a signal lamp</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4"><path d="m0 4 4-4" stroke="#176365" stroke-width=".9"/></pattern>
+    <g id="switch" stroke-width="1.7">
+      <ellipse rx="16" ry="9" cy="6" fill="#94bab7"/>
+      <path d="M-12-2h24v7a12 6 0 0 1-24 0z" fill="currentColor"/>
+      <ellipse rx="12" ry="6.5" cy="-2" fill="currentColor"/>
+      <path d="M-8-3q3-4 10-3" stroke="#f8f7f2" stroke-width="1.6"/>
+    </g>
+  </defs>
+  <path d="M12 90h136M30 27v68m99-67v67M80 5v86" stroke="#93afac" stroke-dasharray="3 3"/>
+  <path d="M23 85h113l11 5H16z" fill="url(#hatch)" stroke="none"/>
+  <path d="M19 65h122v17H19z" fill="#91bcb6" stroke-width="2"/>
+  <path d="M19 65h122v17H19z" fill="url(#hatch)"/>
+  <path d="M19 65 34 34h92l15 31z" fill="#f8f7f2" stroke-width="2"/>
+  <path d="M23 72h114m-61 5h8M48 84v3H32v-3m96 0v3h-16v-3" stroke-width="2"/>
+  <path d="M71 37V22a9 9 0 0 1 18 0v15z" fill="#b44c33" stroke-width="2"/>
+  <path d="M75 26v-4q0-5 5-5" stroke="white" stroke-width="2.5"/>
+  <rect x="66" y="31" width="28" height="7" rx="2" fill="#c4dcd4" stroke-width="1.7"/>
+  <path d="M80 8V3m-14 11-6-6m34 6 6-6M62 23h-9m45 0h9" stroke="#b44c33" stroke-width="2"/>
+  <use href="#switch" x="43" y="46" color="#cf6243"/>
+  <use href="#switch" x="80" y="46" color="#389579"/>
+  <use href="#switch" x="117" y="46" color="#5085ad"/>
+</svg>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "lists.html" import featured %}
 {% set root = "../" * article.url.count("/") %}
 {% block title %}{{ article.title | striptags | e }} · Codeiwomple{% endblock %}
 {% block metadata -%}
@@ -22,8 +23,11 @@
   <header class="article-head narrow">
     {% if archived %}
     <div class="archive-banner"><a href="{{ root }}archive/">Archived note</a> · Earlier write-up kept live for reference. <a href="{{ root }}">Home</a></div>
-    {% elif article.series %}
-    <a class="kicker" href="{{ root }}series/{{ article.series_slug }}/">{{ article.series | e }} <span>/</span> {{ article.series_label | e }}</a>
+    {% else %}
+    <div class="article-series">
+      {% if article.series %}<a class="kicker" href="{{ root }}series/{{ article.series_slug }}/">{{ article.series | e }} <span>/</span> {{ article.series_label | e }}</a>{% endif %}
+      {{ featured(article) }}
+    </div>
     {% endif %}
     <h1>{{ article.title }}</h1>
     <div class="dateline">

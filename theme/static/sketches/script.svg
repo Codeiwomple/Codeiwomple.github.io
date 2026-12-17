@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Python scripting on a small desktop computer</title>
+  <defs>
+    <pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse"><path d="m0 3 3-3" stroke="#176365" stroke-width=".8"/></pattern>
+    <pattern id="keys" width="6" height="4" patternUnits="userSpaceOnUse"><path d="M1 1h4v2H1z" fill="#176365" stroke="none"/></pattern>
+  </defs>
+  <path d="M8 92h143M34 98V7m83 88V7M19 18h119" stroke="#94b5b5" stroke-dasharray="3 3"/>
+  <path d="M120 58h10a12 12 0 0 1 0 24h-14M125 64h6" stroke-width="2"/>
+  <path d="M41 15 53 8h66l8 8v42l-12 8H41z" fill="#c5dcd5" stroke-width="1.9"/>
+  <path d="m115 15 12 1v42l-12 8z" fill="url(#hatch)"/>
+  <rect x="37" y="14" width="78" height="52" rx="5" fill="#f8f7f2" stroke-width="2"/>
+  <rect x="44" y="20" width="62" height="39" rx="6" fill="#176365" stroke-width="2"/>
+  <path d="M49 31v-5h9m41 19v8h-6" stroke="#8bbeb2"/>
+  <path d="m65 32-9 7 9 7m19-14 9 7-9 7m-12 3 7-21" stroke="#f8f7f2" stroke-width="3.5"/>
+  <path d="M119 26v10m4-10v10M30 66h94v12H30z" fill="#d4e6dd" stroke-width="1.8"/>
+  <path d="M30 66h11v12H30zm77 0h17v12h-17z" fill="url(#hatch)"/>
+  <path d="M82 71h19" stroke-width="2.8"/>
+  <circle cx="48" cy="72" r="2.6" fill="#b44c33" stroke="none"/>
+  <path d="M30 79h85l8 11v4H21v-4z" fill="#f8f7f2" stroke-width="2"/>
+  <path d="M34 80h78l5 9H27z" fill="url(#keys)" stroke="none"/>
+  <path d="M21 90h102M59 87h20" stroke-width="1.6"/>
+  <path d="M18 38h10m-5-5v10m103 46h10m5 0h5" stroke="#b44c33" stroke-width="1.5"/>
+</svg>

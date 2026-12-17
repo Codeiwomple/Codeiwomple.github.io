@@ -1,3 +1,9 @@
+{% macro featured(post) -%}
+  {%- if post.metadata.get("featured", "") | lower == "true" -%}
+    <span class="featured">Featured</span>
+  {%- endif -%}
+{%- endmacro %}
+
 {% macro reading_list(shelf, root) %}
 <ol class="reading-list" role="list">
 {% for post in shelf.entries %}
@@ -5,7 +11,10 @@
     <a class="entry-link{% if post.sketch %} illustrated{% endif %}" href="{{ root }}{{ post.url }}">
       {% if post.sketch %}<img class="sketch" src="{{ root }}theme/sketches/{{ post.sketch | e }}.svg" width="160" height="104" alt="">{% endif %}
       <span class="entry-copy">
-        <span class="entry-meta"><span class="entry-kicker">{{ post.series_label | e }}</span> · <time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time></span>
+        <span class="entry-meta">
+          <span><span class="entry-kicker">{{ post.series_label | e }}</span> · <time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time></span>
+          {{ featured(post) }}
+        </span>
         <span class="entry-title">{{ post.title }}</span>
         {% if post.metadata.get('summary') %}<span class="entry-summary">{{ post.summary | striptags | trim | e }}</span>{% endif %}
       </span>
@@ -20,7 +29,7 @@
 <ul class="dated-list">
 {% for post in posts %}
   <li><time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time>
-    <div><a href="{{ root }}{{ post.url }}">{{ post.title }}</a>
+    <div><a href="{{ root }}{{ post.url }}">{{ post.title }}</a> {{ featured(post) }}
     {% if summaries and post.metadata.get('summary') %}<div class="excerpt">{{ post.summary }}</div>{% endif %}</div>
   </li>
 {% endfor %}

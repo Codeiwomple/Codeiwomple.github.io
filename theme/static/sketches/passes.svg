@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Two perforated garden passes</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="4" height="4"><path d="m0 4 4-4" stroke="#176365" stroke-width=".8"/></pattern>
+    <path id="ticket" d="M0 0h104v18a6 6 0 0 0 0 12v18H0V30a6 6 0 0 0 0-12z"/>
+  </defs>
+  <path d="M9 24h141M19 85h119M26 11v83M133 19v77" stroke="#93aeae" stroke-dasharray="3 4"/>
+  <g transform="translate(15 32) rotate(-13)">
+    <use href="#ticket" fill="#c9e3dd" stroke-width="2"/>
+    <path d="M5 5h94v38H5z" fill="url(#hatch)" stroke-width="1"/>
+    <path d="m12 33 9-23 9 23m-14-9h10" stroke-width="3"/>
+  </g>
+  <g transform="translate(42 34) rotate(7)">
+    <use href="#ticket" y="4" fill="#176365" stroke-width="2"/>
+    <use href="#ticket" fill="#f8f7f2" stroke-width="2"/>
+    <path d="M76 0v48" stroke-dasharray="3 4"/>
+    <path d="M10 6h60v36H10zM45 15h18m-18 5h11m-11 9h17m-17 5h9" stroke="#176365"/>
+    <path d="M25 37q1-22 14-26-1 15-12 15M25 33Q13 31 15 18q11 3 10 15z" fill="#61a59c" stroke-width="1.6"/>
+    <path d="M27 36q5-12 14-11-3 10-14 11z" fill="#b7d9d0"/>
+    <path d="M85 14h5q10 0 4 9 8 4 1 11H85zm0 9h9" stroke="#b44c33" stroke-width="2.7"/>
+  </g>
+  <path d="M12 73h9m-4.5-4v8m108-58h9m-4.5-4v8" stroke="#b44c33" stroke-width="1.5"/>
+</svg>

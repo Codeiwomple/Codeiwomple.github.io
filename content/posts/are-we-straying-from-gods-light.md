@@ -10,6 +10,7 @@ Series_slug: rl-diary
 Series_order: 2.5
 Series_label: Interlude 01
 Sketch: knight
+Featured: true
 
 <p class="kicker">RL diary / Interlude 01</p>
 

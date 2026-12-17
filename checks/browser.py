@@ -6,7 +6,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from links import DIARY, LEGACY, ORIGIN, OUT, serve
+from links import DECEPTION, DIARY, ORIGIN, OUT, SHELVES, serve
 
 SHOTS = Path(sys.argv[1] if len(sys.argv) > 1 else "screenshots")
 MEDIA = OUT / "media/2026/12/doorkey"
@@ -120,8 +120,9 @@ def inspect(browser, base, width):
     for path in ("/notes/", "/about/"):
         page.goto(base + path, wait_until="commit")
         page.wait_for_url(base + "/")
-    pages = ["/", SERIES, "/archive/", "/feed/", *DIARY, *LEGACY]
-    diary_links = []
+    parent = {url: slug for slug, entries in SHELVES.items() for url in entries}
+    pages = ["/", *SHELVES, "/archive/", "/feed/", *parent]
+    shelf_links = {}
     for route in pages:
         page.goto(base + route, wait_until="domcontentloaded")
         page.evaluate("document.fonts.ready")
@@ -129,18 +130,13 @@ def inspect(browser, base, width):
         assert page.locator('.topbar nav a').all_text_contents() == ['Series']
         assert not page.locator('a[href$="/notes/"], a[href$="/about/"]').count()
         assert routes(page,'.foot a') == ['/feed/','/archive/']
-        assert page.locator('.archive-banner').count() == int(route in LEGACY)
+        assert not page.locator('.archive-banner').count()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
-        if route in ["/", SERIES]:
-            target = '.shelf:has(#shelf-rl-diary) .entry-link' if route == '/' else '.entry-link'
-            links = routes(page, target)
-            labels = page.locator(target + ' .entry-kicker').all_text_contents()
-            assert [url for url in links if url in DIARY] == DIARY
-            assert [labels[links.index(url)] for url in DIARY] == ['01', '02', 'Interlude 01']
+        if route == "/" or route in SHELVES:
             assert not page.locator('.prose').count()
-            assert page.locator(target + ' .entry-summary').count() >= 3
-            assert page.locator('.reading-list').first.evaluate("ol=>getComputedStyle(ol).listStyleType") == 'none'
-            assert page.locator(target).evaluate_all('''rows=>rows.every(a=>
+            assert page.locator('.reading-list').evaluate_all(
+                "lists=>lists.every(ol=>getComputedStyle(ol).listStyleType === 'none')")
+            assert page.locator('.entry-link').evaluate_all('''rows=>rows.every(a=>
                 getComputedStyle(a).display === 'grid' &&
                 [a, ...a.querySelectorAll('*')].every(el=>getComputedStyle(el).textDecorationLine === 'none') &&
                 (getComputedStyle(a.querySelector('.entry-arrow')).display === 'none') === (innerWidth < 600)
@@ -148,24 +144,37 @@ def inspect(browser, base, width):
             if route == '/':
                 assert page.locator('.colophon').inner_text().startswith('Simply my corner of the web')
                 assert page.locator('.colophon a').get_attribute('href') == 'https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339'
-                assert SERIES in routes(page, '.shelf-head a')
+                assert SHELVES.keys() <= set(routes(page, '.shelf-head a'))
+                for series, entries in SHELVES.items():
+                    slug = series.strip('/').split('/')[-1]
+                    target = f'.shelf:has(#shelf-{slug}) .entry-link'
+                    links = shelf_links[series] = routes(page, target)
+                    assert [url for url in links if url in parent] == entries
+                    labels = page.locator(target + ' .entry-kicker').all_text_contents()
+                    expected = ['01', '02', 'Interlude 01'] if series == SERIES else [
+                        f'{i+1:02}' for i in range(len(entries))]
+                    assert [labels[links.index(url)] for url in entries] == expected
+                    assert page.locator(target + ' .entry-summary').count() >= len(entries)
                 if width == 1440:
-                    assert page.locator(target).nth(1).evaluate('a=>a.getBoundingClientRect().bottom <= innerHeight')
-                diary_links = links
+                    assert page.locator('.entry-link').nth(1).evaluate('a=>a.getBoundingClientRect().bottom <= innerHeight')
+                name = 'home'
             else:
-                assert links == diary_links
-            shot(page, 'home' if route == '/' else 'series', width, full_page=True)
+                assert routes(page, '.entry-link') == shelf_links[route]
+                name = 'series' if route == SERIES else route.strip('/').split('/')[-1]
+            shot(page, name, width, full_page=True)
         if route == '/archive/':
-            assert [url for url in routes(page, '.dated-list a') if url in LEGACY] == LEGACY
+            assert parent.keys().isdisjoint(routes(page, '.dated-list a'))
             shot(page, 'archive', width, full_page=True)
         page.evaluate('Promise.all(Array.from(document.images, i=>{i.loading="eager";return i.decode()}))')
+        if route in parent:
+            assert routes(page, '.kicker') == [parent[route]]
+            group = shelf_links[parent[route]]
+            pos = group.index(route)
+            assert routes(page, '.neighbours a') == group[max(0,pos-1):pos] + group[pos+1:pos+2]
         if route in DIARY:
             i = DIARY.index(route)
-            assert routes(page, '.kicker') == [SERIES]
-            pos = diary_links.index(route)
-            assert routes(page, '.neighbours a') == diary_links[max(0,pos-1):pos] + diary_links[pos+1:pos+2]
             if i == 0:
-                assert LEGACY[1] in routes(page, '.prose a')
+                assert DECEPTION[2] in routes(page, '.prose a')
             if i == 1:
                 page.wait_for_selector('#dk2-C span')
                 page.locator('#dk2-film').evaluate("v=>v.readyState>=1 || new Promise(r=>v.onloadedmetadata=r)")
@@ -178,12 +187,12 @@ def inspect(browser, base, width):
                 rocket(page, width)
             if i == 1:
                 doorkey(page, width)
-        if route == LEGACY[0]:
+        if route == DECEPTION[3]:
             page.click('[data-site="2"]')
             assert page.locator('#explain').inner_text().startswith('After block 2')
             page.click('[data-site="4"]')
             assert page.locator('#explain').inner_text().startswith('After block 4')
-        if route == LEGACY[3]:
+        if route == DECEPTION[0]:
             page.check('[name=letter][value=B]')
             assert page.locator('#sender').inner_text() == '15'
             page.check('[name=rule][value=check]')

@@ -4,8 +4,15 @@ Date: 2026-12-02 17:29
 Slug: how-do-you-catch-a-language-model-in-a-lie
 Summary: I told Llama to earn as many points as it could. It worked out which option paid it more and sent the message that would get it there. So far, it did exactly what I asked.
 Shareimage: 2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence/mirror-trace.png
-Status: hidden
-Archived: true
+Status: published
+Category: Deception experiments
+Series: Deception experiments
+Series_slug: deception-experiments
+Series_order: 1
+Series_label: 01
+Sketch: passes
+Series_description: Can I spot a lie before Llama sends it? What does a neural network learn when a bluff pays off?
+Series_overview: I gave Llama a payoff table and a chance to profit from giving you bad advice. The trail leads from a pair of garden passes to a game of Liar’s Dice and a test of my own debugging tools.
 
 <link rel="stylesheet" href="../../../../media/2026/12/garden-passes/hand.css">
 

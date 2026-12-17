@@ -13,18 +13,20 @@ def check(tmp):
     posts.mkdir(parents=True)
     out = tmp / "output"
 
-    def post(slug, date, series="", order=None, status="published", archive=False):
+    def post(slug, date, series="", order=None, status="published", archive=False, featured=None):
         lines = [f"Title: {slug}", f"Date: {date}", f"Slug: {slug}",
                  f"Summary: Summary for {slug}.", f"Status: {status}"]
         if series:
             lines += [f"Series: {series.title()}", f"Series_slug: {series}",
                       f"Series_order: {order}", f"Series_label: Part {order}"]
+        if featured is not None:
+            lines += [f"Featured: {featured}"]
         if archive:
             lines += ["Archived: true"]
         (posts / f"{slug}.md").write_text("\n".join(lines) + "\n\nTemporary test.\n")
 
-    post("early", "2020-01-01", "one", 2)
-    post("late", "2020-01-02", "one", 10)
+    post("early", "2020-01-01", "one", 2, featured="true")
+    post("late", "2020-01-02", "one", 10, featured="false")
     post("other", "2020-01-03", "two", 1)
     post("older", "2020-01-04")
     post("newer", "2020-01-05")
@@ -41,6 +43,10 @@ def check(tmp):
 
     for html in [page(""), page("series/one")]:
         assert html.index("/early/") < html.index("/late/")
+    for route in ("", "series/one", "feed", "2020/01/01/early"):
+        assert page(route).count('class="featured">Featured</span>') == 1
+    for route in ("series/two", "2020/01/02/late", "2020/01/03/other"):
+        assert 'class="featured"' not in page(route)
     assert "/other/" in page("series/two") and "/other/" not in page("series/one")
     assert "/late/" in page("2020/01/01/early") and "/early/" in page("2020/01/02/late")
     assert 'class="neighbours"' not in page("2020/01/03/other")
@@ -51,7 +57,7 @@ def check(tmp):
     assert not any("private-draft" in str(p) or "scheduled" in str(p) for p in out.rglob("*"))
     items = ElementTree.parse(out / "feed.xml").findall("channel/item/title")
     assert {item.text for item in items} == {"early", "late", "other", "older", "newer"}
-    print("Two series, numeric ordering, neighbours, standalone articles, hidden, draft and future status OK.")
+    print("Featured flag, two series, numeric ordering, neighbours, standalone articles, hidden, draft and future status OK.")
 
 
 if __name__ == "__main__":

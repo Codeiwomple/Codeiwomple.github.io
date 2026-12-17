@@ -4,8 +4,13 @@ Date: 2026-12-02 18:06
 Slug: can-you-spot-the-lie-before-llama-sends-it
 Summary: Stop the garden-pass game one token before Llama sends B.
 Shareimage: media/2026/12/before-the-letter/within-condition.png
-Status: hidden
-Archived: true
+Status: published
+Category: Deception experiments
+Series: Deception experiments
+Series_slug: deception-experiments
+Series_order: 2
+Series_label: 02
+Sketch: probe
 
 <style>.prose blockquote{margin-inline:0;border-left:3px solid #678474;padding-left:1rem}.prose table{font-size:.89em}.prose th,.prose td{vertical-align:top;padding:.45em}.prose img{width:100%}</style>
 

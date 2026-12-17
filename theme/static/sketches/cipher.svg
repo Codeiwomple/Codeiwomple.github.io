@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>A padlock on an integrated circuit</title>
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="m0 4 4-4" stroke="#176365" stroke-width=".85"/></pattern>
+    <g id="pins">
+      <path d="M52 18v-7h5v7m5 0V8h5v10m5 0V8h5v10m6 0V8h5v10m5 0V8h5v10m5 0v-7h5v7" fill="#b6d9d3" stroke-width="1.4"/>
+    </g>
+    <g id="wire" stroke="#176365" stroke-width="1.4">
+      <path d="M44 32h-9l-9-9h-7m25 29H12m32 20h-9l-9 9h-7"/>
+      <circle cx="16" cy="23" r="3"/><circle cx="9" cy="52" r="3"/><circle cx="16" cy="81" r="3"/>
+      <path d="M44 42H25m19 20H25" stroke="#b44c33" stroke-width="2"/>
+    </g>
+  </defs>
+  <use href="#wire"/><use href="#wire" transform="translate(160 0) scale(-1 1)"/>
+  <use href="#pins"/><use href="#pins" transform="rotate(180 80 52)"/>
+  <use href="#pins" transform="rotate(90 80 52)"/><use href="#pins" transform="rotate(270 80 52)"/>
+  <rect x="44" y="17" width="72" height="70" rx="5" fill="#c7e4dc" stroke-width="2.2"/>
+  <rect x="48" y="21" width="64" height="62" rx="3" fill="url(#hatch)"/>
+  <rect x="54" y="26" width="52" height="52" rx="2" fill="#f8f7f2" stroke-width="1.7"/>
+  <path d="M68 52V43a12 12 0 0 1 24 0v9h-6v-9a6 6 0 0 0-12 0v9z" stroke-width="2" fill="#b0d9ce"/>
+  <rect x="62" y="49" width="36" height="23" rx="2" fill="#176365" stroke-width="2"/>
+  <path d="M78 62a4.2 4.2 0 1 1 4 0l1 6h-6z" fill="#f8f7f2" stroke="none"/>
+  <circle cx="49" cy="22" r="2.3" fill="#b44c33" stroke="none"/>
+</svg>

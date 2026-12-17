@@ -6,8 +6,13 @@ Wpdate: 2020/06/24
 Source: https://wireintheghost.wordpress.com/2020/06/24/aes-part-1-overview/
 Summary: This is going to be the first of 3 posts on AES encryption. Here I will just give a brief overview of how AES works and explain what some of the terminology means. Post 2 will give a more detailed explanation of what exactly is happening and how its done, and in post 3 we […]
 Shareimage: media/2020/06/banner.jpg
-Status: hidden
-Archived: true
+Status: published
+Category: Cybersecurity
+Series: Cybersecurity
+Series_slug: cybersecurity
+Series_order: 2
+Series_label: 02
+Sketch: matrix
 
 <div class="original-body">
 

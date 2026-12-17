@@ -16,15 +16,22 @@ DIARY = [
     "/2026/12/16/how-to-earn-16-points-without-opening-a-door/",
     "/2026/12/17/are-we-straying-from-gods-light/",
 ]
-LEGACY = [
-    "/2026/12/12/how-to-debug-a-neural-network-with-three-coloured-buttons/",
-    "/2026/12/02/what-does-a-neural-network-learn-from-a-successful-bluff/",
-    "/2026/12/02/can-you-spot-the-lie-before-llama-sends-it/",
+DECEPTION = [
     "/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/",
-    "/2022/03/18/writing-aes-in-c-fips-197/",
-    "/2020/06/24/aes-part-1-overview/",
-    "/2020/04/16/tryhackme-scripting/",
+    "/2026/12/02/can-you-spot-the-lie-before-llama-sends-it/",
+    "/2026/12/02/what-does-a-neural-network-learn-from-a-successful-bluff/",
+    "/2026/12/12/how-to-debug-a-neural-network-with-three-coloured-buttons/",
 ]
+CYBER = [
+    "/2020/04/16/tryhackme-scripting/",
+    "/2020/06/24/aes-part-1-overview/",
+    "/2022/03/18/writing-aes-in-c-fips-197/",
+]
+SHELVES = {
+    "/series/rl-diary/": DIARY,
+    "/series/deception-experiments/": DECEPTION,
+    "/series/cybersecurity/": CYBER,
+}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -100,14 +107,14 @@ def check(base):
     feed_links = [urljoin(ORIGIN + "/feed/", href) for href in pages["/feed/"].urls
                   if re.match(r"^\.\./\d{4}/\d{2}/\d{2}/", href)]
     assert set(listed) <= set(items) and sorted(items) == sorted(feed_links)
-    assert [link for link in items if link.removeprefix(ORIGIN) in DIARY] == [
-        ORIGIN + url for url in reversed(DIARY)
-    ]
+    expected = [link for series in SHELVES.values() for link in series]
+    newest = [link for series in SHELVES.values() for link in reversed(series)]
+    assert set(expected) | SHELVES.keys() <= pages.keys()
+    assert [urlsplit(link).path for link in listed if urlsplit(link).path in expected] == expected
+    assert [urlsplit(link).path for link in items if urlsplit(link).path in expected] == newest
+    assert not set(expected).intersection(urljoin("/archive/", url) for url in pages["/archive/"].urls)
     links.extend(("/feed.xml", url) for url in items)
     assert not list(OUT.rglob("*.atom*"))
-    assert set(DIARY + LEGACY) <= pages.keys()
-    for route in ("/", "/feed/", *(url for url in pages if url.startswith("/series/"))):
-        assert all(not any(slug.strip("/") in url for url in pages[route].urls) for slug in LEGACY)
     fragments = set()
     errors = []
     for source, href in links:
@@ -129,7 +136,7 @@ def check(base):
         except Exception as exc:
             errors.append((path, str(exc)))
     assert not errors, errors
-    print(f"{len(targets)} local HTTP 200s, {len(pages)} HTML documents, {len(fragments)} anchors. RSS order and archive exclusions OK.")
+    print(f"{len(targets)} local HTTP 200s, {len(pages)} HTML documents, {len(fragments)} anchors. Series order, RSS and archive OK.")
 
 
 if __name__ == "__main__":
