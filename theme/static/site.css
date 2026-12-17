@@ -74,7 +74,7 @@ main { flex: 1 0 auto; min-width: 0 }
 
 /* Introduction and shelves */
 .topbar h1 { display: flex; margin: 0; font: inherit }
-.colophon { max-width: 65ch; margin: 2.3rem 0; font: 1.25rem/1.55 var(--body); text-wrap: pretty }
+.colophon { margin: 2.3rem 0; font: 1.25rem/1.55 var(--body); text-wrap: pretty }
 .colophon a { white-space: nowrap }
 .utility { color: var(--green); font-size: .82rem; text-decoration: none; white-space: nowrap }
 .utility:is(:hover,:focus-visible) { text-decoration: underline }
