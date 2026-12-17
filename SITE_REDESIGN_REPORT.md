@@ -1,6 +1,6 @@
 # Codeiwomple field notebook
 
-Local review branch `redesign-field-notebook` based on `e43f1c1`. All ten Markdown bodies match the prior commit byte for byte. No draft, deployment workflow or publication allowlist changed.
+The field notebook redesign preserves the ten article bodies from `e43f1c1` byte for byte. No draft, deployment workflow or publication allowlist changed.
 
 ## Screenshots
 
@@ -24,10 +24,6 @@ Additional captures cover the series index on [desktop](screenshots/series-1440.
 | 02 | 2 | 16 Dec 2026 | [How to earn 16 points without opening a door](content/posts/how-to-earn-16-points-without-opening-a-door.md) |
 | Interlude 01 | 2.5 | 17 Dec 2026 | [Are we straying from God’s light?](content/posts/are-we-straying-from-gods-light.md) |
 
-### Active notes
-
-None. The homepage omits this section until a standalone note appears. The navigation still opens `/notes/`.
-
 ### Stashed in `/archive/`
 
 All seven use `Status: hidden` and `Archived: true`. The links below identify the original URLs, all verified against the local build.
@@ -46,18 +42,18 @@ The archive also retains three WordPress-only listings under a separate heading.
 
 ## Design and publishing
 
-- Pelican groups published articles by `Series_slug`, sorts numeric `Series_order`, then builds the shelf, `/series/<slug>/`, linked kicker and neighbours. Use `Series` and `Series_label` for display, plus a two-sentence `Series_overview` on one entry. `Sketch` is optional. Omit the series fields for a dated standalone note. The existing approval process still applies.
-- The header links to Series, Notes and About. The former introduction and iPhone link moved to About. Archive access stays in the footer and on archived articles. The template moves matching diary kickers above titles at render time.
+- Pelican groups published articles by `Series_slug`, sorts numeric `Series_order`, then builds the shelf, `/series/<slug>/`, linked kicker and neighbours. Use `Series` and `Series_label` for display, plus a two-sentence `Series_overview` on one entry. `Sketch` is optional. Standalone posts remain accessible through their own URLs and the feed. The existing approval process still applies.
+- The header links to Series. The homepage opens with the short introduction and iPhone game link. Old bookmarks for `/notes/` and `/about/` redirect to the homepage. Archive access stays in the footer and on archived articles. The template moves matching diary kickers above titles at render time.
 - The theme uses Episode 2’s warm paper, ink, teal and rust, local Instrument, Spectral and Plex Mono faces, a 65ch reading column, 900px figures, and tinted Lab notes drawers. Phone tables group results by arm. The heatmap adjusts numeral contrast without changing the data or tile colours.
 
 ## Verification
 
 | Check | Local result |
 | --- | --- |
-| Build and links | Pelican 4.12.0, Python 3.12.12. Preserved all 123 prior file paths and every prior HTML ID. All 155 local targets returned HTTP 200. Checked 26 HTML documents and 88 fragment targets. Zero broken internal links, including the rocket article’s link to the bluff article. |
+| Build and links | Pelican 4.12.0, Python 3.12.12. Preserved all 123 prior file paths and every prior HTML ID. All 155 local targets returned HTTP 200. Checked 26 HTML documents and 86 fragment targets. Zero broken internal links, including the rocket article’s link to the bluff article. |
 | Listings | Three active entries in reading order on the homepage and series page, correct Previous and Next links, three entries newest first in RSS and its browser view. Zero archived posts on active lists or feeds. Atom, category and tag indexes remain disabled. |
-| Future content | A disposable build tested two series, numeric order 2 before 10, newest-first notes, a hidden article outside the archive, a draft and a future article. No draft or future page appeared. |
-| Browser | Playwright 1.56.0 with Chrome 142.0.7444.59 at 390 × 844 and 1440 × 960. All 16 pages passed at both widths, including with drawers open. No horizontal page overflow, JS errors or failed local requests. |
+| Future content | A disposable build tested two series, numeric order 2 before 10, newest-first standalone posts in the feed, a hidden article outside the archive, a draft and a future article. No draft or future page appeared. |
+| Browser | Playwright 1.56.0 with Chrome 142.0.7444.59 at 390 × 844 and 1440 × 900. All 14 pages and both homepage redirects passed at both widths, including with drawers open. No horizontal page overflow, JS errors or failed local requests. |
 | Instruments | Played all seven diary videos at both widths. Exercised both refund sliders, five frozen decisions, the contact log, score reveal, responsive diagram and two archived interactives. Checked both results tables against CSVs, plus 70 heatmap grids per width against JSON. Populated cells passed 4.5∶1 text contrast. |
 
 **External links.** Direct checks returned 200 for 38 of 43 third-party URLs. Three returned 403 ([MixColumns discussion](https://crypto.stackexchange.com/questions/2402/how-to-solve-mixcolumns), [Fischbacher and Föllmi-Heusi](https://doi.org/10.1111/jeea.12014), [Gneezy](https://doi.org/10.1257/0002828053828662)). [TryHackMe](https://tryhackme.com/room/scripting) returned 429. DNS failed for the [MixColumns PDF](https://www.angelfire.com/biz7/atleast/mix_columns.pdf). These five remain unconfirmed. All original destinations remain intact. Pelican also reports pre-existing empty image alt text in WordPress imports.

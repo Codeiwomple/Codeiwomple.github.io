@@ -73,12 +73,9 @@ main { flex: 1 0 auto; min-width: 0 }
 .foot a:hover,.dated-list a:hover,.contents a:hover,.kicker:hover { text-decoration: underline }
 
 /* Introduction and shelves */
-.colophon { margin: 1.65rem 0 1.35rem; font: 1.125rem/1.5 var(--body) }
-.colophon h1 {
-  margin: 0 0 .85rem; font: 400 clamp(2.15rem, 3.6vw, 2.875rem)/1.1 var(--display);
-  letter-spacing: -.02em; text-wrap: balance;
-}
-.colophon p { max-width: 65ch; margin: 0 0 .6rem }
+.topbar h1 { display: flex; margin: 0; font: inherit }
+.colophon { max-width: 65ch; margin: 2.3rem 0; font: 1.25rem/1.55 var(--body); text-wrap: pretty }
+.colophon a { white-space: nowrap }
 .utility { color: var(--green); font-size: .82rem; text-decoration: none; white-space: nowrap }
 .utility:is(:hover,:focus-visible) { text-decoration: underline }
 .section-title,.kicker,.neighbours span {
@@ -266,7 +263,6 @@ summary { cursor: pointer; color: var(--green) }
   .topbar nav { font-size: .81rem; gap: clamp(.6rem, 4vw, 1.3rem) }
   .foot { font-size: .73rem; gap: 1.1rem; margin-top: 2.5rem }
   .colophon { margin: 1.75rem 0; font-size: 1.05rem; line-height: 1.55 }
-  .colophon h1 { font-size: clamp(1.85rem,7.6vw,2.6rem) }
   .section-title { font-size: .73rem; margin: 1.75rem 0 .75rem }
   .shelf-head { gap: .45rem .6rem }
   .shelf-head h3 { font-size: 2.15rem }

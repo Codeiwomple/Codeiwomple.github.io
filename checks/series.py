@@ -1,4 +1,4 @@
-"""Build throwaway content to check series, standalone notes and publication boundaries."""
+"""Build throwaway content to check series, standalone articles and publication boundaries."""
 from pathlib import Path
 import subprocess
 import sys
@@ -44,15 +44,14 @@ def check(tmp):
     assert "/other/" in page("series/two") and "/other/" not in page("series/one")
     assert "/late/" in page("2020/01/01/early") and "/early/" in page("2020/01/02/late")
     assert 'class="neighbours"' not in page("2020/01/03/other")
-    for html in [page(""), page("notes")]:
-        assert html.index("/newer/") < html.index("/older/")
-        assert "Summary for newer." in html
+    assert "/newer/" not in page("") and "/older/" not in page("")
+    assert page("feed").index("/newer/") < page("feed").index("/older/")
     assert "/stashed/" in page("archive") and "/unlisted/" not in page("archive")
-    assert "/stashed/" not in page("") and "/unlisted/" not in page("notes")
+    assert "/stashed/" not in page("") and "/unlisted/" not in page("")
     assert not any("private-draft" in str(p) or "scheduled" in str(p) for p in out.rglob("*"))
     items = ElementTree.parse(out / "feed.xml").findall("channel/item/title")
     assert {item.text for item in items} == {"early", "late", "other", "older", "newer"}
-    print("Two series, numeric ordering, neighbours, notes, hidden, draft and future status OK.")
+    print("Two series, numeric ordering, neighbours, standalone articles, hidden, draft and future status OK.")
 
 
 if __name__ == "__main__":

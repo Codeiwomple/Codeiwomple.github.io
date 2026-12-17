@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "lists.html" import reading_list, dated_list %}
+{% from "lists.html" import reading_list %}
 {% set root = "./" %}
 {% set page_path = "" %}
 {% set home = true %}
@@ -7,12 +7,7 @@
 {% block bodyclass %}index-page{% endblock %}
 {% block main %}
 <main id="main">
-  <header class="colophon">
-    <h1>A field notebook on reinforcement learning and AI safety.</h1>
-    <p>I'm Conor McGough, a Staff Data Scientist and independent researcher. I use this site to run controlled, empirical experiments on how learning systems actually behave under the hood: where reward functions break, how credit assignment goes sideways, and what happens when agents start interacting with each other.</p>
-    <p>Every post is written to stay approachable without skipping the real mechanics. Full seed tables, interactive replays, and raw CSV logs sit alongside the prose so you can check every claim yourself.</p>
-    <a class="utility" href="{{ root }}about/">More about me <span aria-hidden="true">→</span></a>
-  </header>
+  <p class="colophon">Simply my corner of the web for writing about whatever this week’s technical interest happens to be. Broadly speaking, that’s cybersecurity and AI safety, though neither quite accounts for the <a href="https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339">iPhone game</a>.</p>
   <section id="articles" aria-labelledby="series">
     <h2 id="series" class="section-title">Series</h2>
     {% for shelf in shelves %}
@@ -30,11 +25,5 @@
     </section>
     {% endfor %}
   </section>
-  {% if notes %}
-  <section aria-labelledby="notes">
-    <h2 id="notes" class="section-title"><a href="./notes/">Notes</a></h2>
-    {{ dated_list(notes, root, true) }}
-  </section>
-  {% endif %}
 </main>
 {% endblock %}

@@ -68,15 +68,18 @@ def main():
         review_urls["rocket"] = "/2026/12/16/would-you-get-in-the-rocket/"
         review_urls["doorkey"] = "/2026/12/16/how-to-earn-16-points-without-opening-a-door/"
         review_urls["interlude-01"] = "/2026/12/17/are-we-straying-from-gods-light/"
-        for review, article_url in review_urls.items():
-            old_review = out / "review" / review / "index.html"
-            old_review.parent.mkdir(parents=True, exist_ok=True)
-            old_review.write_text(
-                '<!doctype html><html lang="en"><meta charset="utf-8"><title>Article moved</title>'
+        redirects = {f"review/{name}": url for name, url in review_urls.items()}
+        redirects.update({"about": "/", "notes": "/"})
+        for path, destination in redirects.items():
+            page = out / path / "index.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            label = "Codeiwomple" if destination == "/" else "Read the published article"
+            page.write_text(
+                '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page moved</title>'
                 '<link rel="icon" href="/theme/icon.svg" type="image/svg+xml">'
-                f'<link rel="canonical" href="https://codeiwomple.github.io{article_url}">'
-                f'<meta http-equiv="refresh" content="0;url={article_url}">'
-                f'<a href="{article_url}">Read the published article</a></html>'
+                f'<link rel="canonical" href="https://codeiwomple.github.io{destination}">'
+                f'<meta http-equiv="refresh" content="0;url={destination}">'
+                f'<a href="{destination}">{label}</a></html>'
             )
         shutil.copyfile(out / "media/2026/12/before-the-letter/within-condition.svg",
                         out / "review/before-the-letter/within-condition.svg")

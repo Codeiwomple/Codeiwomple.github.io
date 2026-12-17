@@ -16,7 +16,7 @@
 {% endblock %}
 {% block bodyclass %}article-page{% endblock %}
 {% set archived = article.status == 'hidden' and article.metadata.get('archived', '') | lower == 'true' %}
-{% set section = 'series' if article.series else ('notes' if article.status == 'published' else '') %}
+{% set section = 'series' if article.series else '' %}
 {% block main %}
 <main id="main"><article>
   <header class="article-head narrow">
@@ -24,8 +24,6 @@
     <div class="archive-banner"><a href="{{ root }}archive/">Archived note</a> · Earlier write-up kept live for reference. <a href="{{ root }}">Home</a></div>
     {% elif article.series %}
     <a class="kicker" href="{{ root }}series/{{ article.series_slug }}/">{{ article.series | e }} <span>/</span> {{ article.series_label | e }}</a>
-    {% else %}
-    <a class="kicker" href="{{ root }}notes/">Notes</a>
     {% endif %}
     <h1>{{ article.title }}</h1>
     <div class="dateline">

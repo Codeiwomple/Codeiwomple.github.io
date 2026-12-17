@@ -117,13 +117,17 @@ def inspect(browser, base, width):
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.on('response', lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    pages = ["/", SERIES, "/archive/", "/notes/", "/about/", "/feed/", *DIARY, *LEGACY]
+    for path in ("/notes/", "/about/"):
+        page.goto(base + path, wait_until="commit")
+        page.wait_for_url(base + "/")
+    pages = ["/", SERIES, "/archive/", "/feed/", *DIARY, *LEGACY]
     diary_links = []
     for route in pages:
         page.goto(base + route, wait_until="domcontentloaded")
         page.evaluate("document.fonts.ready")
         assert page.locator('link[rel=canonical]').get_attribute('href') == ORIGIN + route
-        assert page.locator('.topbar nav a').all_text_contents() == ['Series','Notes','About']
+        assert page.locator('.topbar nav a').all_text_contents() == ['Series']
+        assert not page.locator('a[href$="/notes/"], a[href$="/about/"]').count()
         assert routes(page,'.foot a') == ['/feed/','/archive/']
         assert page.locator('.archive-banner').count() == int(route in LEGACY)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
@@ -142,6 +146,8 @@ def inspect(browser, base, width):
                 (getComputedStyle(a.querySelector('.entry-arrow')).display === 'none') === (innerWidth < 600)
             )''')
             if route == '/':
+                assert page.locator('.colophon').inner_text().startswith('Simply my corner of the web')
+                assert page.locator('.colophon a').get_attribute('href') == 'https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339'
                 assert SERIES in routes(page, '.shelf-head a')
                 if width == 1440:
                     assert page.locator(target).nth(1).evaluate('a=>a.getBoundingClientRect().bottom <= innerHeight')

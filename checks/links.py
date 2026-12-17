@@ -97,14 +97,16 @@ def check(base):
     items = [e.text for e in rss.findall("channel/item/link")]
     listed = [urljoin(ORIGIN + "/", href) for href in pages["/"].urls
               if re.match(r"^\./\d{4}/\d{2}/\d{2}/", href)]
-    assert sorted(items) == sorted(listed)
+    feed_links = [urljoin(ORIGIN + "/feed/", href) for href in pages["/feed/"].urls
+                  if re.match(r"^\.\./\d{4}/\d{2}/\d{2}/", href)]
+    assert set(listed) <= set(items) and sorted(items) == sorted(feed_links)
     assert [link for link in items if link.removeprefix(ORIGIN) in DIARY] == [
         ORIGIN + url for url in reversed(DIARY)
     ]
     links.extend(("/feed.xml", url) for url in items)
     assert not list(OUT.rglob("*.atom*"))
     assert set(DIARY + LEGACY) <= pages.keys()
-    for route in ("/", "/notes/", "/feed/", *(url for url in pages if url.startswith("/series/"))):
+    for route in ("/", "/feed/", *(url for url in pages if url.startswith("/series/"))):
         assert all(not any(slug.strip("/") in url for url in pages[route].urls) for slug in LEGACY)
     fragments = set()
     errors = []

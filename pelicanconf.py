@@ -14,9 +14,7 @@ PUBLIC_URL = "https://codeiwomple.github.io"
 SITEURL = PUBLIC_URL
 THEME = str(Path(__file__).resolve().parent / "theme")
 SITE_CSS_VERSION = sha256((Path(THEME) / "static/site.css").read_bytes()).hexdigest()[:12]
-DIRECT_TEMPLATES = ["index", "feed", "notes", "about", "archive"]
-NOTES_SAVE_AS = "notes/index.html"
-ABOUT_SAVE_AS = "about/index.html"
+DIRECT_TEMPLATES = ["index", "feed", "archive"]
 ARCHIVE_SAVE_AS = "archive/index.html"
 DRAFT_SAVE_AS = DRAFT_LANG_SAVE_AS = ""
 # Pelican reads draft.category even with category pages and draft rendering off.
@@ -86,10 +84,8 @@ JINJA_FILTERS = {"contents": contents, "article_body": article_body}
 def assemble_notebook(generator):
     """Index only the published, current-language articles supplied by Pelican."""
     shelves = {}
-    notes = []
     for post in generator.articles:
         if not getattr(post, "series", None):
-            notes.append(post)
             continue
 
         slug = post.metadata.get("series_slug", "")
@@ -120,7 +116,6 @@ def assemble_notebook(generator):
 
     generator.context.update(
         shelves=list(shelves.values()),
-        notes=sorted(notes, key=lambda post: post.date, reverse=True),
         archived_notes=[post for post in generator.hidden_articles
                         if post.metadata.get("archived", "").lower() == "true"],
     )
