@@ -7,6 +7,8 @@ Source: https://wireintheghost.wordpress.com/2020/04/16/tryhackme-scripting/
 Summary: For this post I will be walking through the Scripting room from tryhackme.com. The idea is to use Python to write some basic scripts in order to solve challenges in a CTF format. I have given a brief summary of each task and a quick outline of the steps I followed when writing the scripts, […]
 Shareimage: media/2020/04/titlecard-12-1.png
 Modified: 2020-04-20T20:37:39+01:00
+Status: hidden
+Archived: true
 
 <div class="original-body">
 

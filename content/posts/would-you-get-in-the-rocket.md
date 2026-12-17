@@ -6,6 +6,12 @@ Status: published
 Category: RL diary
 Summary: What does it actually mean for a neural network to learn from trial and error? I trained rocket pilots on LunarLander to look under the bonnet, and immediately ran into three traps that haunt real-world RL.
 Shareimage: media/2026/12/rocket/4076.png
+Series: RL diary
+Series_slug: rl-diary
+Series_order: 1
+Series_label: 01
+Sketch: lander
+Series_overview: I train small agents to land a rocket and escape a locked room. Then I replay their decisions to see what the rewards actually reinforced.
 
 <link rel="stylesheet" href="../../../../media/2026/12/rocket/flight.css">
 

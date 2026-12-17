@@ -6,6 +6,11 @@ Status: published
 Category: RL diary
 Summary: Switch off the step-by-step hints and test every "obvious" way to train an RL agent in a locked room. One agent juggled a key 320 times, another rammed a wall 613 times next to the exit, and the winner cheated with a map.
 Shareimage: media/2026/12/doorkey/hook_b_vs_c.png
+Series: RL diary
+Series_slug: rl-diary
+Series_order: 2
+Series_label: 02
+Sketch: key
 
 <link rel="stylesheet" href="../../../../media/2026/12/doorkey/layout.css">
 

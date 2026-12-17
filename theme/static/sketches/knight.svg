@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Chess knight and a branching search tree</title>
+  <defs>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="3" height="3">
+      <path d="M0 3 3 0" stroke="#176365" stroke-width=".8"/>
+    </pattern>
+    <circle id="node" r="3.3" fill="#f8f7f2" stroke="#176365" stroke-width="1.25"/>
+  </defs>
+  <path d="M13 88h134M18 67h117M58 6v91m39-84v81M17 33h114" stroke="#a3b7b4" stroke-width=".8" stroke-dasharray="2 3"/>
+  <path d="m23 81 119 0m-108-6h96M12 89h138M44 76 29 89m31-13-8 13m27-14v14m18-13 8 13m9-13 15 13" stroke="#408482"/>
+  <path d="M23 81h15l-9 8H12zm15 0 6-6h17l-4 6zm60-6h16l6 6h-19zm22 6h22l8 8h-21zM52 89l5-8h22v8zm27-8h22l4 8H79z" fill="url(#hatch)" stroke="none"/>
+  <path d="M92 51h15V30h16V17h15m-15 13v10h15m-31 11v11h17M43 48H29V36H18m11 12v9H18" stroke="#176365" stroke-width="1.1"/>
+  <use href="#node" x="107" y="51"/><use href="#node" x="123" y="30"/><use href="#node" x="138" y="17"/>
+  <use href="#node" x="124" y="62"/><use href="#node" x="29" y="48"/><use href="#node" x="18" y="36"/>
+  <circle cx="138" cy="40" r="3.8" fill="#b44c33" stroke="none"/>
+  <circle cx="18" cy="57" r="3.8" fill="#b44c33" stroke="none"/>
+  <path d="M43 92h70m-57 3h27m5 0h11" stroke="#176365"/>
+  <path d="M59 72q-1-11 11-22l4-10-11 6-8 8-9-1-3-8 13-21 1-11 7 6 7-10 3 8q17 1 23 26 3 13-3 29z" fill="#f8f7f2" stroke-width="1.9"/>
+  <path d="M72 17q16 11 14 30-1 14 6 24h3q7-23-1-39-8-15-22-15" fill="#176365"/>
+  <path d="M59 70q2-10 11-20l4-10 1-5 5 2q7 17-14 31l19-3 7 7z" fill="#bedcd3" stroke="none"/>
+  <path d="M58 71q0-10 12-21l4-10q-3 19-10 22l13-7-7 12 15-2 7 6zM55 50l10-11 9 1-12 6-7 8z" fill="url(#hatch)" stroke-width="1"/>
+  <path d="M47 50l7 1m3-26 7-5 1 5m6-12-2 7m-7 8-5 5m10-6 5-1m-5 36q17-15 10-32m13-3 5 1m-3 4 6 2m-4 4 5 2m-4 4 5 2m-4 4 4 2m-5 3 5 3m-6 2 4 3" stroke-width="1.3"/>
+  <path d="m58 30 7-1-5 4zM48 44l4-2-2 4z" fill="#132d3c"/>
+  <path d="M56 70h41q4 2 0 5l5 5 1 6H48l1-6 6-5q-4-3 1-5z" fill="#f8f7f2" stroke-width="1.75"/>
+  <path d="M55 75h42l5 5H49zm-6 9h53v2H49z" fill="#176365"/>
+  <path d="M58 72h34m-39 10h44" stroke="#176365"/>
+</svg>

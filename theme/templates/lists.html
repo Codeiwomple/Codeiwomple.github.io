@@ -1,0 +1,27 @@
+{% macro reading_list(shelf, root, summaries=false) %}
+<ol class="reading-list">
+{% for post in shelf.entries %}
+  <li>
+    <a class="entry{% if post.sketch %} illustrated{% endif %}" href="{{ root }}{{ post.url }}">
+      {% if post.sketch %}<img class="sketch" src="{{ root }}theme/sketches/{{ post.sketch | e }}.svg" width="160" height="104" alt="">{% endif %}
+      <span class="label">{{ post.series_label | e }}</span>
+      <time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time>
+      <span class="entry-title">{{ post.title }}</span>
+      {% if summaries and post.metadata.get('summary') %}<span class="excerpt">{{ post.summary | striptags | trim | e }}</span>{% endif %}
+      <span class="go" aria-hidden="true">→</span>
+    </a>
+  </li>
+{% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro dated_list(posts, root, summaries=false) %}
+<ul class="dated-list">
+{% for post in posts %}
+  <li><time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time>
+    <div><a href="{{ root }}{{ post.url }}">{{ post.title }}</a>
+    {% if summaries and post.metadata.get('summary') %}<div class="excerpt">{{ post.summary }}</div>{% endif %}</div>
+  </li>
+{% endfor %}
+</ul>
+{% endmacro %}

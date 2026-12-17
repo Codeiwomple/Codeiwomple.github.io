@@ -15,22 +15,51 @@
 {% if article.shareimage %}<meta property="og:image" content="{{ PUBLIC_URL }}/{{ article.shareimage | e }}">{% endif %}
 {% endblock %}
 {% block bodyclass %}article-page{% endblock %}
+{% set archived = article.status == 'hidden' and article.metadata.get('archived', '') | lower == 'true' %}
+{% set section = 'series' if article.series else ('notes' if article.status == 'published' else '') %}
 {% block main %}
 <main id="main"><article>
-<header class="article-head">
-<div class="dateline"><time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %B %Y') }}</time><span class="separator" aria-hidden="true">/</span><span>{{ article.author }}</span></div>
-<h1>{{ article.title }}</h1>
-</header>
-{% set entries = article.content | contents %}
-<div class="reading-grid">
-<div class="prose" id="text">{{ article.content }}</div>
-<aside class="rail">
-{% if entries %}<details open><summary>In this article</summary><nav aria-label="In this article">
-{% for anchor, title in entries %}<a href="#{{ anchor | e }}">{{ title | e }}</a>{% endfor %}
-</nav></details>{% endif %}
-{% if article.source %}<a class="source" href="{{ article.source | e }}">Original on WordPress</a>{% endif %}
-</aside>
-</div>
-{% if article.modified and article.modified.date() != article.date.date() %}<p class="modified">Updated <time datetime="{{ article.modified.isoformat() }}">{{ article.modified.strftime('%d %B %Y') }}</time></p>{% endif %}
+  <header class="article-head narrow">
+    {% if archived %}
+    <div class="archive-banner"><a href="{{ root }}archive/">Archived note</a> · Earlier write-up kept live for reference. <a href="{{ root }}">Home</a></div>
+    {% elif article.series %}
+    <a class="kicker" href="{{ root }}series/{{ article.series_slug }}/">{{ article.series | e }} <span>/</span> {{ article.series_label | e }}</a>
+    {% else %}
+    <a class="kicker" href="{{ root }}notes/">Notes</a>
+    {% endif %}
+    <h1>{{ article.title }}</h1>
+    <div class="dateline">
+      <span>{{ article.author | e }}</span><span aria-hidden="true">·</span>
+      <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %B %Y') }}</time>
+    </div>
+    {% set entries = article.content | contents %}
+    {% if entries %}
+    <details class="contents">
+      <summary>Contents</summary>
+      <nav aria-label="In this article">
+        {% for anchor, title in entries %}<a href="#{{ anchor | e }}">{{ title | e }}</a>{% endfor %}
+      </nav>
+    </details>
+    {% endif %}
+  </header>
+  <div class="prose" id="text">{{ article | article_body }}</div>
+  {% if article.source or (article.modified and article.modified.date() != article.date.date()) %}
+  <p class="modified narrow">
+    {% if article.modified and article.modified.date() != article.date.date() %}<span>Updated <time datetime="{{ article.modified.isoformat() }}">{{ article.modified.strftime('%d %B %Y') }}</time></span>{% endif %}
+    {% if article.source %}<a href="{{ article.source | e }}">Original on WordPress</a>{% endif %}
+  </p>
+  {% endif %}
+  {% if article.previous_entry or article.next_entry %}
+  <nav class="neighbours" aria-label="More in {{ article.series | e }}">
+    {% if article.previous_entry %}
+    {% set prev = article.previous_entry %}
+    <a rel="prev" href="{{ root }}{{ prev.url }}"><span>← Previous · {{ prev.series_label | e }}</span>{{ prev.title }}</a>
+    {% endif %}
+    {% if article.next_entry %}
+    {% set following = article.next_entry %}
+    <a rel="next" href="{{ root }}{{ following.url }}"><span>{{ following.series_label | e }} · Next →</span>{{ following.title }}</a>
+    {% endif %}
+  </nav>
+  {% endif %}
 </article></main>
 {% endblock %}

@@ -4,6 +4,8 @@ Date: 2026-12-12 19:55
 Slug: how-to-debug-a-neural-network-with-three-coloured-buttons
 Summary: I had a test that worked on 96 neural networks out of 96. With a fairly minor alteration, I managed to get it to fail on all 96, without changing a single answer any of them gave in normal use.
 Shareimage: media/2026/12/three-buttons/probability-gap.png
+Status: hidden
+Archived: true
 
 <link rel="stylesheet" href="../../../../media/2026/12/three-buttons/replay.css">
 

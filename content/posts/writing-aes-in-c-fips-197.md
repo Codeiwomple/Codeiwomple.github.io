@@ -7,6 +7,8 @@ Source: https://wireintheghost.wordpress.com/2022/03/18/writing-aes-in-c-fips-19
 Summary: It been a while but im going to pick up where I left off and add some code to the posts on AES that I started. I am going to follow FIPS 197 and write an implementation of the Rijndael cipher, for easy of explanation I will only include functionality for a 128bit key size […]
 Shareimage: media/2020/06/banner-1.jpg
 Modified: 2022-04-27T16:20:16+01:00
+Status: hidden
+Archived: true
 
 <div class="original-body">
 

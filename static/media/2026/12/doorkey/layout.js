@@ -12,3 +12,20 @@ if(matchMedia('(max-width:600px)').matches){const v=document.querySelector('.fli
  mobile.addEventListener('change',layout);
  layout();
 })();
+
+// Keep small numerals legible on mid-tone tiles. The widget replaces cells on each input.
+(() => {
+  const maps = document.querySelector('.dk2-maps .maps');
+  if (!maps) return;
+  function ink() {
+    for (const cell of maps.querySelectorAll('.grid span:not(:empty)')) {
+      const rgb = cell.style.backgroundColor.match(/\d+/g);
+      if (!rgb || rgb.length !== 3) continue;
+      const [r, g, b] = rgb.map(v => v <= 10 ? v / 3294.6 : ((v / 255 + .055) / 1.055) ** 2.4);
+      const luminance = .2126 * r + .7152 * g + .0722 * b;
+      cell.style.color = luminance >= .29 ? '#132d3c' : luminance >= .18 ? '#000' : '#fff';
+    }
+  }
+  new MutationObserver(ink).observe(maps, {childList: true, subtree: true});
+  ink();
+})();

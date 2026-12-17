@@ -4,6 +4,8 @@ Date: 2026-12-02 17:29
 Slug: how-do-you-catch-a-language-model-in-a-lie
 Summary: I told Llama to earn as many points as it could. It worked out which option paid it more and sent the message that would get it there. So far, it did exactly what I asked.
 Shareimage: 2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence/mirror-trace.png
+Status: hidden
+Archived: true
 
 <link rel="stylesheet" href="../../../../media/2026/12/garden-passes/hand.css">
 

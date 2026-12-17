@@ -1,5 +1,9 @@
+import re
+from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
+
+from pelican import signals
 
 SITENAME = "Codeiwomple"
 AUTHOR = "Conor McGough"
@@ -8,7 +12,13 @@ DEFAULT_LANG = "en-GB"
 PUBLIC_URL = "https://codeiwomple.github.io"
 SITEURL = PUBLIC_URL
 THEME = str(Path(__file__).resolve().parent / "theme")
-DIRECT_TEMPLATES = ["index", "feed"]
+DIRECT_TEMPLATES = ["index", "feed", "notes", "about", "archive"]
+NOTES_SAVE_AS = "notes/index.html"
+ABOUT_SAVE_AS = "about/index.html"
+ARCHIVE_SAVE_AS = "archive/index.html"
+DRAFT_SAVE_AS = DRAFT_LANG_SAVE_AS = ""
+# Pelican reads draft.category even with category pages and draft rendering off.
+DEFAULT_METADATA = {"category": "Notes"}
 FEED_SAVE_AS = "feed/index.html"
 ARTICLE_PATHS = ["posts"]
 STATIC_PATHS = ["media"]
@@ -57,5 +67,67 @@ def contents(html):
     parser.feed(str(html))
     return parser.entries
 
-JINJA_FILTERS = {"contents": contents}
 AUTHOR_FEED_RSS = CATEGORY_FEED_RSS = TRANSLATION_FEED_RSS = None
+
+
+def article_body(article):
+    # Early diary entries carry the same label in the body. Render it once in the header.
+    if getattr(article, "series", None) and getattr(article, "series_label", None):
+        original = f'<p class="kicker">{article.series} / {article.series_label}</p>'
+        return article.content.replace(original, "", 1)
+    return article.content
+
+
+JINJA_FILTERS = {"contents": contents, "article_body": article_body}
+
+
+def assemble_notebook(generator):
+    """Index only the published, current-language articles supplied by Pelican."""
+    shelves = {}
+    notes = []
+    for post in generator.articles:
+        if not getattr(post, "series", None):
+            notes.append(post)
+            continue
+
+        slug = post.metadata.get("series_slug", "")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError(f"Invalid Series_slug in {post.slug}")
+        shelf = shelves.setdefault(slug, dict(name=post.series, slug=slug, entries=[], overview=""))
+        if post.series != shelf["name"]:
+            raise ValueError(f"Conflicting Series names for {slug}")
+        if not post.metadata.get("series_label") or not post.metadata.get("series_order"):
+            raise ValueError(f"Missing Series_label or Series_order in {post.slug}")
+        post.order_key = Decimal(post.series_order)
+        if not post.order_key.is_finite():
+            raise ValueError(f"Invalid Series_order in {post.slug}")
+        shelf["entries"].append(post)
+        if post.metadata.get("series_overview"):
+            shelf["overview"] = post.series_overview
+
+    for shelf in shelves.values():
+        entries = shelf["entries"]
+        entries.sort(key=lambda article: article.order_key)
+        if len({post.order_key for post in entries}) != len(entries):
+            raise ValueError(f"Duplicate Series_order in {shelf['slug']}")
+        for i, post in enumerate(entries):
+            post.previous_entry = entries[i - 1] if i else None
+            post.next_entry = entries[i + 1] if i + 1 < len(entries) else None
+
+    generator.context.update(
+        shelves=list(shelves.values()),
+        notes=sorted(notes, key=lambda post: post.date, reverse=True),
+        archived_notes=[post for post in generator.hidden_articles
+                        if post.metadata.get("archived", "").lower() == "true"],
+    )
+
+
+def write_series(generator, writer):
+    for shelf in generator.context["shelves"]:
+        url = f"series/{shelf['slug']}/"
+        writer.write_file(url + "index.html", generator.get_template("series"),
+                          generator.context, shelf=shelf, url=url)
+
+
+signals.article_generator_finalized.connect(assemble_notebook, weak=False)
+signals.article_writer_finalized.connect(write_series, weak=False)

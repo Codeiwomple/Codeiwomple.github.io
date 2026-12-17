@@ -3,25 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7f6ef">
-<title>{% block title %}Codeiwomple · Conor McGough{% endblock %}</title>
+<meta name="theme-color" content="#f8f7f2">
+<title>{% block title %}{% if page_title %}{{ page_title | e }} · Codeiwomple{% else %}Codeiwomple · Conor McGough{% endif %}{% endblock %}</title>
 <link rel="icon" href="{{ root }}theme/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{{ root }}theme/site.css">
 <link rel="alternate" type="application/rss+xml" title="Codeiwomple" href="{{ root }}feed.xml">
-{% block metadata %}<link rel="canonical" href="{{ PUBLIC_URL }}/">
-<meta property="og:site_name" content="Codeiwomple"><meta property="og:type" content="website">
-<meta property="og:title" content="Codeiwomple"><meta property="og:url" content="{{ PUBLIC_URL }}/">
+{% block metadata %}<link rel="canonical" href="{{ PUBLIC_URL }}/{{ page_path }}">
+<meta property="og:site_name" content="Codeiwomple">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page_title | default('Codeiwomple') | e }}">
+<meta property="og:url" content="{{ PUBLIC_URL }}/{{ page_path }}">
 {% endblock %}
 </head>
 <body id="top" class="{% block bodyclass %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="frame">
 <header class="topbar">
-<a class="identity" href="{{ root }}" {% if home %}aria-current="page"{% endif %}><span class="glyph" aria-hidden="true"></span><span>{% if home %}Conor McGough{% else %}Codeiwomple{% endif %}</span></a>
-<nav aria-label="Blog"><a {% if not feed_page %}class="index-tab"{% endif %} href="{{ root }}#articles" {% if home %}aria-current="location"{% endif %}>Articles</a><a {% if feed_page %}class="index-tab" aria-current="page"{% endif %} href="{{ root }}feed/">Feed</a></nav>
+  <a class="identity" href="{{ root }}"{% if home %} aria-current="page"{% endif %}>codeiwomple</a>
+  <nav aria-label="Main">
+    <a href="{{ root }}#series"{% if section == 'series' %} aria-current="location"{% endif %}>Series</a>
+    <a href="{{ root }}notes/"{% if section == 'notes' %} aria-current="location"{% endif %}>Notes</a>
+    <a href="{{ root }}about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
+  </nav>
 </header>
 {% block main %}{% endblock %}
-<footer class="foot"><span>Conor McGough</span><a href="#top">Back to top</a></footer>
+<footer class="foot">
+  <span>© {{ AUTHOR | e }}</span>
+  <a href="{{ root }}feed/">RSS</a>
+  <a{% if home %} id="archive-heading"{% endif %} href="{{ root }}archive/">Archive</a>
+</footer>
 </div>
 {% include "analytics.html" %}
 </body>

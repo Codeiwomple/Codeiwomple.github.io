@@ -5,6 +5,11 @@ Slug: are-we-straying-from-gods-light
 Status: published
 Category: RL diary
 Summary: A short pause between Episodes 2 and 3 to ask what a critic network really is, why adding search feels like cheating, and whether mastering a locked room makes a machine any more intelligent.
+Series: RL diary
+Series_slug: rl-diary
+Series_order: 2.5
+Series_label: Interlude 01
+Sketch: knight
 
 <p class="kicker">RL diary / Interlude 01</p>
 

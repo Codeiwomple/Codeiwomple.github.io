@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "lists.html" import dated_list %}
+{% set root = "../" %}
+{% set page_path = "archive/" %}
+{% set page_title = "Archive" %}
+{% block main %}
+<main id="main" class="library">
+  <header class="page-head">
+    <h1>Archive</h1>
+    <p>Earlier notes and experiments kept live for reference.</p>
+  </header>
+  {{ dated_list(archived_notes, root) }}
+  <section aria-labelledby="archive-heading">
+    <h2 class="section-title" id="archive-heading">On WordPress</h2>
+    <p><a href="https://wireintheghost.wordpress.com/">wireintheghost · Original blog</a></p>
+    <ul class="dated-list">
+      <li><time datetime="2020-04-18">18 Apr 2020</time><span>Hack The Box – Obscurity</span></li>
+      <li><time datetime="2020-04-17">17 Apr 2020</time><span>Hack The Box – Traverxec</span></li>
+      <li><time datetime="2020-04-16">16 Apr 2020</time><span>Cracking SSH keys with John</span></li>
+    </ul>
+  </section>
+</main>
+{% endblock %}

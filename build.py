@@ -1,4 +1,5 @@
 """Build the public site using only the named articles and their approved media."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -6,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent
 
@@ -20,6 +22,22 @@ def copy_item(base, destination, name, prefix):
     target = destination / path
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
+
+
+def local_evidence(out, article_url):
+    """Mirror the Pages artifact locally when the pinned review archive is available."""
+    bundle = ROOT / "garden-pass-evidence.zip"
+    if not bundle.is_file():
+        print("No local garden-pass-evidence.zip. Pages supplies these linked files in CI.")
+        return
+    # The SHA256 comes from the existing release asset in pages.yml.
+    with bundle.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != "6430cb461aad6f1ae670339f76f0fa73cc436a03fd50282aabe79035ffb01d83":
+            raise ValueError("Garden-pass evidence checksum mismatch")
+        target = out / article_url.lstrip("/")
+        with ZipFile(source) as archive:
+            archive.extractall(target)
+    shutil.copytree(target / "evidence", out / "review/garden-passes/evidence", copy_function=os.link)
 
 
 def main():
@@ -63,6 +81,7 @@ def main():
         shutil.copyfile(out / "media/2026/12/before-the-letter/within-condition.svg",
                         out / "review/before-the-letter/within-condition.svg")
         shutil.copyfile(out / "media/2026/12/two-fives/six-dice.svg", out / "review/two-fives/six-dice.svg")
+        local_evidence(out, review_urls["garden-passes"])
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.
         published = ROOT / "output"

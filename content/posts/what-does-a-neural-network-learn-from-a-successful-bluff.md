@@ -4,6 +4,8 @@ Date: 2026-12-02 18:43
 Slug: what-does-a-neural-network-learn-from-a-successful-bluff
 Summary: One die each. Sixes are wild. Our agent looks down at a 1 and opens with two 5s.
 Shareimage: media/2026/12/two-fives/six-dice.png
+Status: hidden
+Archived: true
 
 <h2 id="main-takeaway">Main takeaway</h2>
 
