@@ -30,6 +30,17 @@ jobs:
           path: evidence/
           retention-days: 1
           compression-level: 0
+      - name: Stage the unlisted interlude review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/895455421 > index.html
+          echo 'ac4331e12f56e077337897ed815c3326f1d74724c03a7e67362329810718fa8d  index.html' | sha256sum --check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interlude-01-review
+          path: index.html
+          retention-days: 1
 
   build:
     needs: evidence
@@ -49,6 +60,10 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
+      - uses: actions/download-artifact@v4
+        with:
+          name: interlude-01-review
+          path: output/review/interlude-01
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
