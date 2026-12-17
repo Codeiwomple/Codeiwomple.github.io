@@ -49,6 +49,7 @@ def main():
         review_urls = {name: f"/2026/12/02/{slug}/" for name, slug in published_reviews.items()}
         review_urls["rocket"] = "/2026/12/16/would-you-get-in-the-rocket/"
         review_urls["doorkey"] = "/2026/12/16/how-to-earn-16-points-without-opening-a-door/"
+        review_urls["interlude-01"] = "/2026/12/17/are-we-straying-from-gods-light/"
         for review, article_url in review_urls.items():
             old_review = out / "review" / review / "index.html"
             old_review.parent.mkdir(parents=True, exist_ok=True)
