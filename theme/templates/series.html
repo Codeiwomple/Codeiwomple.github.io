@@ -5,12 +5,12 @@
 {% set page_title = shelf.name %}
 {% set section = "series" %}
 {% block main %}
-<main id="main" class="library">
+<main id="main" class="series-index">
   <header class="page-head">
     <a class="kicker" href="{{ root }}#series">Series</a>
     <h1>{{ shelf.name | e }}</h1>
     {% if shelf.overview %}<p>{{ shelf.overview | e }}</p>{% endif %}
   </header>
-  {{ reading_list(shelf, root, true) }}
+  {{ reading_list(shelf, root) }}
 </main>
 {% endblock %}

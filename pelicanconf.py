@@ -1,3 +1,4 @@
+from hashlib import sha256
 import re
 from decimal import Decimal
 from html.parser import HTMLParser
@@ -12,6 +13,7 @@ DEFAULT_LANG = "en-GB"
 PUBLIC_URL = "https://codeiwomple.github.io"
 SITEURL = PUBLIC_URL
 THEME = str(Path(__file__).resolve().parent / "theme")
+SITE_CSS_VERSION = sha256((Path(THEME) / "static/site.css").read_bytes()).hexdigest()[:12]
 DIRECT_TEMPLATES = ["index", "feed", "notes", "about", "archive"]
 NOTES_SAVE_AS = "notes/index.html"
 ABOUT_SAVE_AS = "about/index.html"
@@ -102,6 +104,8 @@ def assemble_notebook(generator):
         if not post.order_key.is_finite():
             raise ValueError(f"Invalid Series_order in {post.slug}")
         shelf["entries"].append(post)
+        if post.metadata.get("series_description"):
+            shelf["description"] = post.series_description
         if post.metadata.get("series_overview"):
             shelf["overview"] = post.series_overview
 

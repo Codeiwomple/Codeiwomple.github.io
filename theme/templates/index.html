@@ -7,15 +7,25 @@
 {% block bodyclass %}index-page{% endblock %}
 {% block main %}
 <main id="main">
-  <h1 class="colophon">A field notebook on reinforcement learning and AI safety, kept by <a href="./about/">Conor McGough</a>.</h1>
+  <header class="colophon">
+    <h1>A field notebook on reinforcement learning and AI safety.</h1>
+    <p>I'm Conor McGough, a Staff Data Scientist and independent researcher. I use this site to run controlled, empirical experiments on how learning systems actually behave under the hood: where reward functions break, how credit assignment goes sideways, and what happens when agents start interacting with each other.</p>
+    <p>Every post is written to stay approachable without skipping the real mechanics. Full seed tables, interactive replays, and raw CSV logs sit alongside the prose so you can check every claim yourself.</p>
+    <a class="utility" href="{{ root }}about/">More about me <span aria-hidden="true">→</span></a>
+  </header>
   <section id="articles" aria-labelledby="series">
     <h2 id="series" class="section-title">Series</h2>
     {% for shelf in shelves %}
     <section class="shelf" aria-labelledby="shelf-{{ shelf.slug }}">
-      <div class="shelf-head">
-        <h3 id="shelf-{{ shelf.slug }}"><a href="./series/{{ shelf.slug }}/">{{ shelf.name | e }} <span aria-hidden="true">→</span></a></h3>
-        <span class="count">{{ shelf.entries | length }} {{ 'entry' if shelf.entries | length == 1 else 'entries' }}</span>
-      </div>
+      {% set series_url = root ~ 'series/' ~ shelf.slug ~ '/' %}
+      <header class="shelf-head">
+        <h3 id="shelf-{{ shelf.slug }}"><a href="{{ series_url }}">{{ shelf.name | e }}</a></h3>
+        <div class="shelf-tools">
+          <span>{{ shelf.entries | length }} {{ 'entry' if shelf.entries | length == 1 else 'entries' }}</span>
+          <a class="utility" href="{{ series_url }}">Series index <span aria-hidden="true">→</span></a>
+        </div>
+        {% if shelf.description or shelf.overview %}<p>{{ (shelf.description or shelf.overview) | e }}</p>{% endif %}
+      </header>
       {{ reading_list(shelf, root) }}
     </section>
     {% endfor %}

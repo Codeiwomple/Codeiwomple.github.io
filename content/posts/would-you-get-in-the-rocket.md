@@ -11,6 +11,7 @@ Series_slug: rl-diary
 Series_order: 1
 Series_label: 01
 Sketch: lander
+Series_description: Building from single-agent control toward multi-agent worlds, one controlled experiment at a time.
 Series_overview: I train small agents to land a rocket and escape a locked room. Then I replay their decisions to see what the rewards actually reinforced.
 
 <link rel="stylesheet" href="../../../../media/2026/12/rocket/flight.css">

@@ -1,14 +1,15 @@
-{% macro reading_list(shelf, root, summaries=false) %}
-<ol class="reading-list">
+{% macro reading_list(shelf, root) %}
+<ol class="reading-list" role="list">
 {% for post in shelf.entries %}
   <li>
-    <a class="entry{% if post.sketch %} illustrated{% endif %}" href="{{ root }}{{ post.url }}">
+    <a class="entry-link{% if post.sketch %} illustrated{% endif %}" href="{{ root }}{{ post.url }}">
       {% if post.sketch %}<img class="sketch" src="{{ root }}theme/sketches/{{ post.sketch | e }}.svg" width="160" height="104" alt="">{% endif %}
-      <span class="label">{{ post.series_label | e }}</span>
-      <time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time>
-      <span class="entry-title">{{ post.title }}</span>
-      {% if summaries and post.metadata.get('summary') %}<span class="excerpt">{{ post.summary | striptags | trim | e }}</span>{% endif %}
-      <span class="go" aria-hidden="true">→</span>
+      <span class="entry-copy">
+        <span class="entry-meta"><span class="entry-kicker">{{ post.series_label | e }}</span> · <time datetime="{{ post.date.date() }}">{{ post.date.strftime('%d %b %Y') }}</time></span>
+        <span class="entry-title">{{ post.title }}</span>
+        {% if post.metadata.get('summary') %}<span class="entry-summary">{{ post.summary | striptags | trim | e }}</span>{% endif %}
+      </span>
+      <span class="entry-arrow" aria-hidden="true">→</span>
     </a>
   </li>
 {% endfor %}

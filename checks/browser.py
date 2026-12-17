@@ -112,7 +112,7 @@ def routes(page, selector):
 
 def inspect(browser, base, width):
     errors = []
-    page = browser.new_page(viewport={"width":width, "height":844 if width == 390 else 960})
+    page = browser.new_page(viewport={"width":width, "height":844 if width == 390 else 900})
     page.set_default_timeout(9500)
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.on('response', lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
@@ -128,18 +128,26 @@ def inspect(browser, base, width):
         assert page.locator('.archive-banner').count() == int(route in LEGACY)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
         if route in ["/", SERIES]:
-            target = '.shelf:has(#shelf-rl-diary) .entry' if route == '/' else '.entry'
+            target = '.shelf:has(#shelf-rl-diary) .entry-link' if route == '/' else '.entry-link'
             links = routes(page, target)
-            labels = page.locator(target + ' .label').all_text_contents()
+            labels = page.locator(target + ' .entry-kicker').all_text_contents()
             assert [url for url in links if url in DIARY] == DIARY
             assert [labels[links.index(url)] for url in DIARY] == ['01', '02', 'Interlude 01']
             assert not page.locator('.prose').count()
+            assert page.locator(target + ' .entry-summary').count() >= 3
+            assert page.locator('.reading-list').first.evaluate("ol=>getComputedStyle(ol).listStyleType") == 'none'
+            assert page.locator(target).evaluate_all('''rows=>rows.every(a=>
+                getComputedStyle(a).display === 'grid' &&
+                [a, ...a.querySelectorAll('*')].every(el=>getComputedStyle(el).textDecorationLine === 'none') &&
+                (getComputedStyle(a.querySelector('.entry-arrow')).display === 'none') === (innerWidth < 600)
+            )''')
             if route == '/':
                 assert SERIES in routes(page, '.shelf-head a')
+                if width == 1440:
+                    assert page.locator(target).nth(1).evaluate('a=>a.getBoundingClientRect().bottom <= innerHeight')
                 diary_links = links
             else:
                 assert links == diary_links
-                assert page.locator('.entry .excerpt').count() >= 3
             shot(page, 'home' if route == '/' else 'series', width, full_page=True)
         if route == '/archive/':
             assert [url for url in routes(page, '.dated-list a') if url in LEGACY] == LEGACY
