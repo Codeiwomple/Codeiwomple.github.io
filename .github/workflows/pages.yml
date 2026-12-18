@@ -45,6 +45,20 @@ jobs:
           path: proximity/
           retention-days: 1
           compression-level: 0
+      - name: Stage the unlisted moving-floor review
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/903157053 > moving-floor.zip
+          echo '5301fb6cab6dc5b31a6a4facff5728ec49904cf1a19bc03d4db2ac112a3cb8be  moving-floor.zip' | sha256sum --check
+          unzip -q moving-floor.zip -d moving-floor
+          test -s moving-floor/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: moving-floor-review
+          path: moving-floor/
+          retention-days: 1
+          compression-level: 0
 
   build:
     needs: evidence
@@ -68,6 +82,10 @@ jobs:
         with:
           name: proximity-review
           path: output/review/proximity
+      - uses: actions/download-artifact@v4
+        with:
+          name: moving-floor-review
+          path: output/review/moving-floor
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
