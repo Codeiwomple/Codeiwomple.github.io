@@ -151,7 +151,7 @@ def inspect(browser, base, width):
                     links = shelf_links[series] = routes(page, target)
                     assert [url for url in links if url in parent] == entries
                     labels = page.locator(target + ' .entry-kicker').all_text_contents()
-                    expected = ['01', '02', 'Interlude 01'] if series == SERIES else [
+                    expected = ['01', '02', 'Interlude 01', '03'] if series == SERIES else [
                         f'{i+1:02}' for i in range(len(entries))]
                     assert [labels[links.index(url)] for url in entries] == expected
                     assert page.locator(target + ' .entry-summary').count() >= len(entries)
@@ -202,7 +202,8 @@ def inspect(browser, base, width):
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route
         if route in DIARY:
             overflow = page.evaluate('''[...document.querySelectorAll(".prose>*,.prose table,#dk2-reveal")]
-              .filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+1)
+              .filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+1 &&
+                !(el.matches('table[tabindex="0"]') && getComputedStyle(el).overflowX==='auto'))
               .map(el=>[el.tagName,el.className,el.clientWidth,el.scrollWidth])''')
             assert not overflow, (route, overflow)
         assert not errors, (route, errors)

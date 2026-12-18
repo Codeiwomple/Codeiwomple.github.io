@@ -30,20 +30,6 @@ jobs:
           path: evidence/
           retention-days: 1
           compression-level: 0
-      - name: Stage the unlisted memory review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/900458640 > memory.zip
-          echo '305fe8554cc053590e333367be7c4648c26e34b5cde53ef0b068be5bbcb00d71  memory.zip' | sha256sum --check
-          unzip -q memory.zip -d memory
-          test -s memory/index.html
-      - uses: actions/upload-artifact@v4
-        with:
-          name: memory-review
-          path: memory/
-          retention-days: 1
-          compression-level: 0
 
   build:
     needs: evidence
@@ -63,10 +49,6 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
-      - uses: actions/download-artifact@v4
-        with:
-          name: memory-review
-          path: output/review/memory
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output

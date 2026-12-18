@@ -68,6 +68,7 @@ def main():
         review_urls["rocket"] = "/2026/12/16/would-you-get-in-the-rocket/"
         review_urls["doorkey"] = "/2026/12/16/how-to-earn-16-points-without-opening-a-door/"
         review_urls["interlude-01"] = "/2026/12/17/are-we-straying-from-gods-light/"
+        review_urls["memory"] = "/2026/12/18/turning-off-the-lights/"
         redirects = {f"review/{name}": url for name, url in review_urls.items()}
         redirects.update({"about": "/", "notes": "/"})
         for path, destination in redirects.items():
@@ -84,6 +85,8 @@ def main():
         shutil.copyfile(out / "media/2026/12/before-the-letter/within-condition.svg",
                         out / "review/before-the-letter/within-condition.svg")
         shutil.copyfile(out / "media/2026/12/two-fives/six-dice.svg", out / "review/two-fives/six-dice.svg")
+        # Preserve direct links from the unlisted Memory review as well.
+        shutil.copytree(out / "media/2026/12/memory", out / "review/memory/media/2026/12/memory", copy_function=os.link)
         local_evidence(out, review_urls["garden-passes"])
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.

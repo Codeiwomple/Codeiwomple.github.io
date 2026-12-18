@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Key clue and a route through a T-junction</title>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" stroke="#99bcb8"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#176365"/></pattern>
+    <g id="key" stroke-width="3" stroke="#176365"><circle r="5"/><path d="M4 4l9 9m-6-6 3-3m0 6 3-3"/></g>
+  </defs>
+  <path d="M6 14h148v76H6z" fill="url(#grid)" stroke="none"/>
+  <path d="M11 23h42v17h55V9h36v86h-36V70H11Z" fill="#f8f7f2" stroke-width="2"/>
+  <path d="M53 33h48V9h7v31H53Zm-42 37h97v25h-7V77H11Zm133-61h6v86h-6Z" fill="url(#hatch)"/>
+  <use href="#key" x="22" y="33"/><use href="#key" x="120" y="19"/>
+  <circle cx="126" cy="81" r="8" fill="#a6cfc4" stroke-width="2"/>
+  <path d="M45 55h81V38m-5 5 5-5 5 5" stroke="#b44c33" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <path d="M58 45l20 10-20 10 4-10Z" fill="#b44c33"/>
+</svg>

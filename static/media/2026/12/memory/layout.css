@@ -1,0 +1,13 @@
+.prose > table { white-space:nowrap }
+@media (max-width:980px) {
+  .prose > table { display:block; overflow-x:auto; max-width:100% }
+  .prose > table :is(th,td):first-child { position:sticky; left:0; background:var(--paper) }
+  .prose > table th:first-child { background:var(--surface) }
+  .prose > table :is(th,td):first-child { border-right:1px solid var(--hair) }
+}
+@media (max-width:640px) {
+  .prose > table th:first-child::after { content:"Scroll ↔"; float:right; font-weight:400; color:var(--muted) }
+  .prose > table :is(th,td):first-child { padding-right:.75em }
+  .prose > table th:not(:first-child) { white-space:normal; overflow-wrap:normal; min-width:8ch; max-width:13ch; hyphens:none }
+  .prose > table :is(th,td) { vertical-align:middle }
+}

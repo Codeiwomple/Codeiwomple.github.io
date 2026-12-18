@@ -1,5 +1,33 @@
 [
   {
+    "post": "posts/turning-off-the-lights.md",
+    "media": [
+      "media/2026/12/memory/audit.csv",
+      "media/2026/12/memory/cliff.csv",
+      "media/2026/12/memory/cliff_seeds.csv",
+      "media/2026/12/memory/critic.csv",
+      "media/2026/12/memory/curves.csv",
+      "media/2026/12/memory/final.csv",
+      "media/2026/12/memory/hallway_cliff.png",
+      "media/2026/12/memory/hallway_cliff.svg",
+      "media/2026/12/memory/history_check.csv",
+      "media/2026/12/memory/hook_aliasing.json",
+      "media/2026/12/memory/hook_aliasing.png",
+      "media/2026/12/memory/layout.css",
+      "media/2026/12/memory/learning_and_probe.png",
+      "media/2026/12/memory/learning_and_probe.svg",
+      "media/2026/12/memory/memory_scrubber.json",
+      "media/2026/12/memory/probe_endpoints.csv",
+      "media/2026/12/memory/probe_results.csv",
+      "media/2026/12/memory/replay.csv",
+      "media/2026/12/memory/stack_pair.png",
+      "media/2026/12/memory/stack_pair.svg",
+      "media/2026/12/memory/stack_pairs.csv",
+      "media/2026/12/memory/tails.csv",
+      "media/2026/12/memory/test_summary.csv"
+    ]
+  },
+  {
     "post": "posts/are-we-straying-from-gods-light.md",
     "media": []
   },

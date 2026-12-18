@@ -15,6 +15,7 @@ DIARY = [
     "/2026/12/16/would-you-get-in-the-rocket/",
     "/2026/12/16/how-to-earn-16-points-without-opening-a-door/",
     "/2026/12/17/are-we-straying-from-gods-light/",
+    "/2026/12/18/turning-off-the-lights/",
 ]
 DECEPTION = [
     "/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/",

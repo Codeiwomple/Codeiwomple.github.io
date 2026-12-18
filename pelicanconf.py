@@ -74,7 +74,11 @@ def article_body(article):
     # Early diary entries carry the same label in the body. Render it once in the header.
     if getattr(article, "series", None) and getattr(article, "series_label", None):
         original = f'<p class="kicker">{article.series} / {article.series_label}</p>'
-        return article.content.replace(original, "", 1)
+        body = article.content.replace(original, "", 1)
+        if article.slug == "turning-off-the-lights":
+            for label in ("Main and long corridor scores", "Main test scores by seed"):
+                body = body.replace("<table>", f'<table tabindex="0" aria-label="{label}">', 1)
+        return body
     return article.content
 
 

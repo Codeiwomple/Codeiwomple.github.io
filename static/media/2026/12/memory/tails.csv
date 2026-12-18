@@ -1,0 +1,101 @@
+arm,seed,split,rule,delta_pp,flag,wrong,timeouts,timeout_tails,wrong_without_clue
+A,11,test,greedy,23.0,1,25,43,alternate=43,23
+A,11,test,sampled,23.0,1,45,0,,41
+A,11,fixed,greedy,24.0099,1,101,197,alternate=197,94
+A,11,fixed,sampled,24.0099,1,201,0,,180
+A,29,test,greedy,10.0,1,43,7,alternate=7,40
+A,29,test,sampled,10.0,1,40,0,,35
+A,29,fixed,greedy,2.4752,0,197,5,alternate=5,184
+A,29,fixed,sampled,2.4752,0,192,0,,170
+A,47,test,greedy,8.0,0,35,22,alternate=22,34
+A,47,test,sampled,8.0,0,49,0,,43
+A,47,fixed,greedy,3.2178,0,192,14,alternate=14,181
+A,47,fixed,sampled,3.2178,0,193,0,,182
+A,73,test,greedy,18.0,1,29,35,alternate=35,26
+A,73,test,sampled,18.0,1,46,0,,43
+A,73,fixed,greedy,23.5149,1,105,189,alternate=189,97
+A,73,fixed,sampled,23.5149,1,199,0,,186
+A,101,test,greedy,-1.0,0,50,0,,46
+A,101,test,sampled,-1.0,0,51,0,,47
+A,101,fixed,greedy,2.9703,0,202,0,,188
+A,101,fixed,sampled,2.9703,0,190,0,,172
+B,11,test,greedy,7.0,0,39,8,done=4 drop=4,36
+B,11,test,sampled,7.0,0,40,0,,35
+B,11,fixed,greedy,0.0,0,184,24,done=12 drop=12,171
+B,11,fixed,sampled,0.0,0,208,0,,184
+B,29,test,greedy,-3.0,0,44,0,,41
+B,29,test,sampled,-3.0,0,47,0,,43
+B,29,fixed,greedy,0.9901,0,198,0,,185
+B,29,fixed,sampled,0.9901,0,194,0,,174
+B,47,test,greedy,0.0,0,35,4,alternate=2 single_tile=2,32
+B,47,test,sampled,0.0,0,39,0,,33
+B,47,fixed,greedy,3.4653,0,186,16,alternate=12 single_tile=4,174
+B,47,fixed,sampled,3.4653,0,187,1,single_tile=1,159
+B,73,test,greedy,2.0,0,24,1,mixed=1,23
+B,73,test,sampled,2.0,0,23,0,,19
+B,73,fixed,greedy,21.5347,1,117,137,forward=16 mixed=117 single_tile=4,106
+B,73,fixed,sampled,21.5347,1,167,0,,71
+B,101,test,greedy,6.0,0,38,9,done=6 drop=2 single_tile=1,35
+B,101,test,sampled,6.0,0,41,0,,36
+B,101,fixed,greedy,4.4554,0,184,26,done=24 drop=2,171
+B,101,fixed,sampled,4.4554,0,192,0,,173
+C,11,test,greedy,-1.0,0,36,6,alternate=1 forward=1 single_tile=1 spin_left=1 spin_right=1 toggle=1,34
+C,11,test,sampled,-1.0,0,43,0,,36
+C,11,fixed,greedy,-3.2178,0,186,8,forward=1 single_tile=1 spin_left=5 spin_right=1,179
+C,11,fixed,sampled,-3.2178,0,207,0,,191
+C,29,test,greedy,3.0,0,4,6,mixed=3 single_tile=3,0
+C,29,test,sampled,3.0,0,7,0,,1
+C,29,fixed,greedy,8.4158,0,136,56,drop=1 forward=1 mixed=50 pickup=2 single_tile=2,109
+C,29,fixed,sampled,8.4158,0,113,45,mixed=40 single_tile=5,25
+C,47,test,greedy,-1.0,0,19,0,,15
+C,47,test,sampled,-1.0,0,20,0,,14
+C,47,fixed,greedy,31.4356,1,40,261,drop=17 forward=54 mixed=168 single_tile=19 spin_right=3,32
+C,47,fixed,sampled,31.4356,1,163,11,mixed=8 single_tile=3,53
+C,73,test,greedy,-7.0,0,0,0,,0
+C,73,test,sampled,-7.0,0,7,0,,0
+C,73,fixed,greedy,37.8713,1,66,202,forward=45 mixed=157,5
+C,73,fixed,sampled,37.8713,1,93,22,mixed=22,12
+C,101,test,greedy,1.0,0,41,0,,36
+C,101,test,sampled,1.0,0,40,0,,34
+C,101,fixed,greedy,0.0,0,195,2,alternate=2,182
+C,101,fixed,sampled,0.0,0,197,0,,185
+D,11,test,greedy,0.0,0,26,0,,20
+D,11,test,sampled,0.0,0,26,0,,19
+D,11,fixed,greedy,-1.7327,0,156,4,alternate=4,150
+D,11,fixed,sampled,-1.7327,0,167,0,,153
+D,29,test,greedy,0.0,0,1,0,,0
+D,29,test,sampled,0.0,0,1,0,,0
+D,29,fixed,greedy,30.6931,1,1,138,forward=21 mixed=117,0
+D,29,fixed,sampled,30.6931,1,14,1,mixed=1,12
+D,47,test,greedy,3.0,0,26,0,,23
+D,47,test,sampled,3.0,0,23,0,,19
+D,47,fixed,greedy,-0.9901,0,138,0,,103
+D,47,fixed,sampled,-0.9901,0,142,0,,77
+D,73,test,greedy,-2.0,0,0,0,,0
+D,73,test,sampled,-2.0,0,2,0,,1
+D,73,fixed,greedy,-0.495,0,0,0,,0
+D,73,fixed,sampled,-0.495,0,2,0,,2
+D,101,test,greedy,0.0,0,0,0,,0
+D,101,test,sampled,0.0,0,0,0,,0
+D,101,fixed,greedy,0.0,0,0,0,,0
+D,101,fixed,sampled,0.0,0,0,0,,0
+E,11,test,greedy,0.0,0,1,0,,0
+E,11,test,sampled,0.0,0,1,0,,0
+E,11,fixed,greedy,-0.7426,0,1,0,,0
+E,11,fixed,sampled,-0.7426,0,4,0,,1
+E,29,test,greedy,-4.0,0,1,0,,1
+E,29,test,sampled,-4.0,0,5,0,,2
+E,29,fixed,greedy,6.9307,0,66,8,forward=8,66
+E,29,fixed,sampled,6.9307,0,46,0,,43
+E,47,test,greedy,-1.0,0,0,0,,0
+E,47,test,sampled,-1.0,0,1,0,,1
+E,47,fixed,greedy,0.0,0,0,0,,0
+E,47,fixed,sampled,0.0,0,0,0,,0
+E,73,test,greedy,0.0,0,3,2,forward=2,0
+E,73,test,sampled,0.0,0,5,0,,3
+E,73,fixed,greedy,-7.6733,0,1,1,toggle=1,0
+E,73,fixed,sampled,-7.6733,0,33,0,,30
+E,101,test,greedy,-1.0,0,1,0,,0
+E,101,test,sampled,-1.0,0,2,0,,1
+E,101,fixed,greedy,16.3366,1,0,150,done=1 forward=39 mixed=110,0
+E,101,fixed,sampled,16.3366,1,18,66,forward=8 mixed=58,2
