@@ -34,8 +34,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/897214832 > memory.zip
-          echo '44ab4eb77961d2e7248541efe48ef23fc2fc131b7c8b2bde3824887c9d2c0348  memory.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/900143855 > memory.zip
+          echo 'a58c4ae42a3ea37e052044b80cf6268c0d9261591f4b473b2c97071818c571af  memory.zip' | sha256sum --check
           unzip -q memory.zip -d memory
           test -s memory/index.html
       - uses: actions/upload-artifact@v4
