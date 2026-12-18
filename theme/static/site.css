@@ -73,29 +73,44 @@ main { flex: 1 0 auto; min-width: 0 }
 .foot a:hover,.dated-list a:hover,.contents a:hover,.kicker:hover { text-decoration: underline }
 
 /* Introduction and shelves */
-.definition {
-  border-left: 1px solid var(--hair);
-  margin: .75rem auto .75rem 1.5rem;
-  padding-inline: 1.5rem 1rem;
-  font: .97rem/1.35 var(--body);
-}
-.definition dt { font-weight: 600 }
-.definition i { margin-left: .35rem; font-weight: 400; color: var(--green) }
-.definition dd { margin: 0; color: var(--muted) }
-@media (max-width: 700px) {
-  .topbar:has(.definition) { flex-wrap: wrap }
-  .topbar:has(.definition) h1 { min-height: 3.75rem; align-items: center }
-  .definition {
-    order: 1;
-    flex-basis: 100%;
-    border: 0;
-    margin: 0 0 1rem;
-    padding: 0;
-    text-wrap: pretty;
-  }
-}
 .topbar h1 { display: flex; margin: 0; font: inherit }
-.colophon { margin: 2.3rem 0; font: 1.25rem/1.55 var(--body); text-wrap: pretty }
+.colophon {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 2.3rem 0;
+  font: 1.25rem/1.55 var(--body);
+}
+.colophon > p { margin: 0; text-wrap: pretty }
+.dict-slip {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--green);
+  border-radius: 4px;
+  padding: 14px 16px;
+  font: 1.0625rem/1.4 var(--body);
+}
+.dict-slip strong { font-size: 1.15rem; font-weight: 600 }
+.dict-slip i { margin-left: .35rem; color: var(--green) }
+.dict-slip .pronunciation {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+  padding-block: 2px 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid var(--hair);
+}
+.dict-slip .meaning {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .5rem;
+  align-items: baseline;
+  text-wrap: pretty;
+}
+.dict-slip .sense { color: var(--green); font: .85rem var(--mono) }
+@media (width < 720px) {
+  .colophon { grid-template-columns: minmax(0, 1fr); gap: 1.25rem }
+}
 .colophon a { white-space: nowrap }
 .utility { color: var(--green); font-size: .82rem; text-decoration: none; white-space: nowrap }
 .utility:is(:hover,:focus-visible) { text-decoration: underline }

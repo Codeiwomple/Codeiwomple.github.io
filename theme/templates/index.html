@@ -7,7 +7,14 @@
 {% block bodyclass %}index-page{% endblock %}
 {% block main %}
 <main id="main">
-  <p class="colophon">Simply my corner of the web for writing about whatever this week’s technical interest happens to be. Broadly speaking, that’s cybersecurity and AI safety, though neither quite accounts for the <a href="https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339">iPhone game</a>.</p>
+  <div class="colophon">
+    <p>Simply my corner of the web for writing about whatever this week’s technical interest happens to be. Broadly speaking, that’s cybersecurity and AI safety, though neither quite accounts for the <a href="https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339">iPhone game</a>.</p>
+    <aside class="dict-slip" aria-label="Dictionary definition of coddiwomple">
+      <strong>coddiwomple</strong> <i>verb</i>
+      <div class="pronunciation">/ˈkɒd.ɪ.wɒm.pəl/</div>
+      <div class="meaning"><span class="sense">1.</span> To travel purposefully towards a vague destination.</div>
+    </aside>
+  </div>
   <section id="articles" aria-labelledby="series">
     <h2 id="series" class="section-title">Series</h2>
     {% for shelf in shelves %}
