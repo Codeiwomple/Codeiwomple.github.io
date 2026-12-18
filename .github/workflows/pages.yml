@@ -34,10 +34,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/901325322 > proximity.zip
-          echo '42cf5abdcf6d9af9bf14972fb9e6f6a89f9dd1c5658c25388fbab308023f3639  proximity.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/901448873 > proximity.zip
+          echo 'eb6377b61ffed0f734391864f491d28312a28397abf165510c9b884e4ed616df  proximity.zip' | sha256sum --check
           unzip -q proximity.zip -d proximity
           test -s proximity/index.html
+          test -s proximity/part-2/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: proximity-review
