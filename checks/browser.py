@@ -110,6 +110,29 @@ def routes(page, selector):
     return page.locator(selector).evaluate_all("links=>links.map(a=>a.pathname)")
 
 
+def check_featured(page):
+    button = page.get_by_role('button', name='Filter by featured')
+    entries = routes(page, '.entry-link:visible')
+    marked = routes(page, '.entry-link:has(.featured)')
+    assert DIARY[4] not in entries or DIARY[4] in marked
+    if not marked or entries == marked:
+        assert not button.is_visible()
+        return
+    counts = page.locator('.entry-count').all_text_contents()
+    button.click()
+    assert button.get_attribute('aria-pressed') == 'true'
+    assert routes(page, '.entry-link:visible') == marked
+    for shelf in page.locator('.shelf:visible').all():
+        count = shelf.locator('.entry-link:visible').count()
+        assert count and shelf.locator('.entry-count').inner_text() == (
+            '1 entry' if count == 1 else f'{count} entries')
+    button.press('Space')
+    page.mouse.move(0, 0)  # Keep the pointer off entry links when testing their default style.
+    assert button.get_attribute('aria-pressed') == 'false'
+    assert routes(page, '.entry-link:visible') == entries
+    assert page.locator('.entry-count').all_text_contents() == counts
+
+
 def inspect(browser, base, width):
     errors = []
     page = browser.new_page(viewport={"width":width, "height":844 if width == 390 else 900})
@@ -162,6 +185,7 @@ def inspect(browser, base, width):
                 assert routes(page, '.entry-link') == shelf_links[route]
                 name = 'series' if route == SERIES else route.strip('/').split('/')[-1]
             shot(page, name, width, full_page=True)
+            check_featured(page)
         if route == '/archive/':
             assert parent.keys().isdisjoint(routes(page, '.dated-list a'))
             shot(page, 'archive', width, full_page=True)

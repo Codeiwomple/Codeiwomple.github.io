@@ -9,6 +9,7 @@ Series_slug: rl-diary
 Series_order: 4
 Series_label: 04
 Sketch: wingsuit
+Featured: true
 Entry: 04
 Shareimage: media/2026/12/proximity/hook_proximity.png
 Summary: My son beat me at my own iPhone wingsuit game with a 300-second run. I spent a weekend cloning the physics engine and training 25 neural networks to settle the score. Along the way, the first-draft AI flew worse than letting go of the phone, and blinding the far half of the sensor somehow doubled the win rate.

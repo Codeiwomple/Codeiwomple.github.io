@@ -1,0 +1,32 @@
+<button class="featured-filter" type="button" aria-pressed="false" hidden>
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <path class="funnel" d="M1.5 2.5h13L9.5 8v4l-3 1.5V8Z"/>
+    <path class="check" d="m2 8 4 4 8-9"/>
+  </svg>Filter by featured
+</button>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const button = document.querySelector('.featured-filter');
+  const lists = document.querySelectorAll('.reading-list');
+  const featured = document.querySelectorAll('.reading-list .featured').length;
+  if (!featured || featured === document.querySelectorAll('.reading-list > li').length) return;
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    const filtering = button.getAttribute('aria-pressed') === 'false';
+    button.setAttribute('aria-pressed', String(filtering));
+    for (const list of lists) {
+      let visible = 0;
+      for (const row of list.children) {
+        row.hidden = filtering && !row.querySelector('.featured');
+        if (!row.hidden) visible++;
+      }
+      const shelf = list.closest('.shelf');
+      if (shelf) {
+        shelf.hidden = !visible;
+        shelf.querySelector('.entry-count').textContent = visible + (visible === 1 ? ' entry' : ' entries');
+      }
+    }
+  });
+});
+</script>

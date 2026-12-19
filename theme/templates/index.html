@@ -16,14 +16,17 @@
     </aside>
   </div>
   <section id="articles" aria-labelledby="series">
-    <h2 id="series" class="section-title">Series</h2>
+    <div class="series-tools">
+      <h2 id="series" class="section-title">Series</h2>
+      {% include "featured-filter.html" %}
+    </div>
     {% for shelf in shelves %}
     <section class="shelf" aria-labelledby="shelf-{{ shelf.slug }}">
       {% set series_url = root ~ 'series/' ~ shelf.slug ~ '/' %}
       <header class="shelf-head">
         <h3 id="shelf-{{ shelf.slug }}"><a href="{{ series_url }}">{{ shelf.name | e }}</a></h3>
         <div class="shelf-tools">
-          <span>{{ shelf.entries | length }} {{ 'entry' if shelf.entries | length == 1 else 'entries' }}</span>
+          <span class="entry-count">{{ shelf.entries | length }} {{ 'entry' if shelf.entries | length == 1 else 'entries' }}</span>
           <a class="utility" href="{{ series_url }}">Series index <span aria-hidden="true">→</span></a>
         </div>
         {% if shelf.description or shelf.overview %}<p>{{ (shelf.description or shelf.overview) | e }}</p>{% endif %}

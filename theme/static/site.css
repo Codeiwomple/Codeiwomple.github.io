@@ -79,7 +79,7 @@ main { flex: 1 0 auto; min-width: 0 }
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, 1fr);
   gap: 2rem;
   align-items: center;
-  margin: 2.3rem 0;
+  margin: 2.3rem 0 1.3rem;
   font: 1.25rem/1.55 var(--body);
 }
 .colophon > p { margin: 0; text-wrap: pretty }
@@ -119,9 +119,21 @@ main { flex: 1 0 auto; min-width: 0 }
   letter-spacing: .105em; font-weight: 400;
 }
 .section-title { display: flex; gap: 1.2rem; margin: 2rem 0 .75rem; align-items: center }
-.colophon + #articles .section-title { margin-top: 0 }
+.series-tools { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem }
+.series-tools .section-title { margin: 0; flex: 1 }
+.series-tools .kicker { margin: 0 auto 0 0 }
+.featured-filter {
+  border: 1px solid #cfac55; border-radius: 100px; padding: .4rem .8rem;
+  background: var(--paper); color: #664707; cursor: pointer;
+  font: .76rem/1.5 var(--mono); white-space: nowrap;
+}
+.featured-filter svg { vertical-align: -.18em; margin-right: .25rem }
+.featured-filter:hover { background: #f7eac0 }
+.featured-filter[aria-pressed="true"] { background: #f7eac0; border-color: #926d1b }
+.featured-filter[aria-pressed="false"] .check,
+.featured-filter[aria-pressed="true"] .funnel { display: none }
 .section-title::after { content: ""; background: var(--hair); height: 1px; flex: 1 }
-.shelf + .shelf { margin-top: 3.6rem }
+.shelf:not([hidden]) ~ .shelf { margin-top: 3.6rem }
 .shelf-head {
   display: grid; grid-template-columns: minmax(0,1fr) auto;
   align-items: baseline; gap: .25rem 1rem; margin-bottom: 1.1rem;
@@ -139,7 +151,7 @@ main { flex: 1 0 auto; min-width: 0 }
 /* One link per entry. Only the title receives a hover or keyboard underline. */
 .reading-list,.reading-list > li,.dated-list { list-style: none; margin: 0; padding: 0 }
 .reading-list { border-top: 1px solid var(--hair) }
-.reading-list > li { display: block; border-bottom: 1px solid var(--hair) }
+.reading-list > li:not([hidden]) { display: block; border-bottom: 1px solid var(--hair) }
 .entry-link {
   display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 24px; align-items: start;
   padding: 24px 0; color: inherit;
@@ -365,7 +377,7 @@ summary { cursor: pointer; color: var(--green) }
 }
 @media print {
   body { background: white; color: black; font-size: 11pt }
-  .topbar,.foot,.neighbours,.contents,.skip { display: none }
+  .topbar,.foot,.neighbours,.contents,.skip,.featured-filter { display: none }
   .frame,.prose,.narrow { display: block; width: 100% }
   .prose pre { white-space: pre-wrap }
   .prose figure,.prose table { break-inside: avoid }
