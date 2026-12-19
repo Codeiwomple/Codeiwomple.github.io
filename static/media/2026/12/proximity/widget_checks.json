@@ -1,0 +1,91 @@
+{
+  "pages": [
+    {
+      "width": 390,
+      "mode": "offline",
+      "flights": 3,
+      "decisions": 273,
+      "forks": 15,
+      "overflow_px": 0,
+      "trace_seek": true,
+      "timing": true,
+      "telemetry": true,
+      "policy": true,
+      "radar_counts": true,
+      "json_requests": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "mode": "embedded",
+      "flights": 3,
+      "decisions": 273,
+      "forks": 15,
+      "overflow_px": 0,
+      "trace_seek": true,
+      "timing": true,
+      "telemetry": true,
+      "policy": true,
+      "radar_counts": true,
+      "json_requests": 1,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "mode": "offline",
+      "flights": 3,
+      "decisions": 273,
+      "forks": 15,
+      "overflow_px": 0,
+      "trace_seek": true,
+      "timing": true,
+      "telemetry": true,
+      "policy": true,
+      "radar_counts": true,
+      "json_requests": 0,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "mode": "embedded",
+      "flights": 3,
+      "decisions": 273,
+      "forks": 15,
+      "overflow_px": 0,
+      "trace_seek": true,
+      "timing": true,
+      "telemetry": true,
+      "policy": true,
+      "radar_counts": true,
+      "json_requests": 1,
+      "errors": []
+    }
+  ],
+  "theme_css": true,
+  "chrome": "142.0.7444.59",
+  "figures": {
+    "survival_stages": {
+      "width": 1240,
+      "height": 1110,
+      "labels": 80,
+      "outside": [],
+      "collisions": []
+    },
+    "diagnostics_grid": {
+      "width": 1240,
+      "height": 1120,
+      "labels": 70,
+      "outside": [],
+      "collisions": []
+    }
+  },
+  "hook": {
+    "width": 2400,
+    "height": 1260,
+    "course": 360303594,
+    "arm": "C",
+    "seed": 11,
+    "frame": 45,
+    "t": 300.0
+  }
+}

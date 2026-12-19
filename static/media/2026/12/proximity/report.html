@@ -1,0 +1,591 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Proximity · lab report</title><style>body{margin:2rem auto;padding:0 1rem;max-width:900px;background:#f8f7f2;color:#132d3c;font:18px/1.6 Georgia;overflow-wrap:anywhere}a{color:#176365}img{max-width:100%}table,pre{display:block;overflow:auto;font:13px/1.6 monospace}td,th{padding:.4rem;border-bottom:1px solid #dadbd0;white-space:nowrap}</style><h1>Proximity 1.1 · Episode 4 laboratory report</h1>
+<p><strong>The neural controllers exceeded the 300.0 s reference.</strong> On the 50 held-out layouts, the best of the five learned configurations by pooled greedy success was E, the shorter-range radar. Its five networks exceeded 300.0 s on <strong>161 of 250 flights (64.4%)</strong>. Of those, 145 were still flying at the 360 s cutoff. Under sampled control, E exceeded 300.0 s on 106 flights (42.4%). The built-in search pilot reached the cutoff on 48 of its 50 attempts.</p>
+<p>The author supplied an approximate human best of five minutes. We did not verify an official score, the player’s build, their courses or number of attempts. These policies received local features derived from collision geometry and chose among three inputs ten times per second. The benchmark supports a time comparison only. No score was submitted to a leaderboard.</p>
+<p><a href="final.csv">Results</a> · <a href="training.csv">Training log</a> · <a href="main.json">Locked configuration</a> · <a href="code.zip">Reproduction scripts</a> · <a href="/2026/12/18/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks/">Back to Part 1</a></p>
+<h2>Final test</h2>
+<p>One fresh Stage 1 launch per network, course and rule. Each PPO row pools five training seeds on the same 50 layouts. Each network trained for 12,582,912 steering decisions, for a total of 314,572,800. The four controls each flew once per layout. All tests used the final checkpoint. The reactive row is Nearest threat. The pilot row is TreeFieldPilot with one attempt and zero offset.</p>
+<p>Times below use the displayed score in seconds, rounded down to tenths before aggregation. The middle half is the 25th to 75th percentile range. <strong>≥</strong> marks a lower bound from the cutoff. The three counts compare the displayed time with 300.0. A flight can be airborne at 300 s and still finish with a displayed tie.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Middle half</th>
+<th style="text-align: right;">Best</th>
+<th style="text-align: right;">&gt; / = / &lt; 300</th>
+<th style="text-align: right;">Above</th>
+<th style="text-align: right;">At cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idle</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">4.75</td>
+<td style="text-align: right;">4.96</td>
+<td style="text-align: right;">3.70 to 5.67</td>
+<td style="text-align: right;">9.70</td>
+<td style="text-align: right;">0/0/50</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">4.05</td>
+<td style="text-align: right;">4.46</td>
+<td style="text-align: right;">3.50 to 5.00</td>
+<td style="text-align: right;">8.30</td>
+<td style="text-align: right;">0/0/50</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>reactive</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">12.50</td>
+<td style="text-align: right;">12.82</td>
+<td style="text-align: right;">7.80 to 15.82</td>
+<td style="text-align: right;">34.30</td>
+<td style="text-align: right;">0/0/50</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>pilot</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">≥347.70</td>
+<td style="text-align: right;">≥360.00 to ≥360.00</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">48/0/2</td>
+<td style="text-align: right;">96.00%</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>A greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">4.10</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">3.30 to 5.07</td>
+<td style="text-align: right;">10.30</td>
+<td style="text-align: right;">0/0/250</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>A sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">3.90</td>
+<td style="text-align: right;">4.31</td>
+<td style="text-align: right;">3.20 to 5.00</td>
+<td style="text-align: right;">12.10</td>
+<td style="text-align: right;">0/0/250</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>B greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">227.40</td>
+<td style="text-align: right;">≥231.85</td>
+<td style="text-align: right;">158.20 to 334.98</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">80/1/169</td>
+<td style="text-align: right;">32.00%</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>B sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">195.90</td>
+<td style="text-align: right;">≥209.46</td>
+<td style="text-align: right;">143.20 to 301.80</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">64/0/186</td>
+<td style="text-align: right;">25.60%</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>C greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">238.90</td>
+<td style="text-align: right;">≥239.26</td>
+<td style="text-align: right;">157.90 to ≥360.00</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">92/0/158</td>
+<td style="text-align: right;">36.80%</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td>C sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">201.15</td>
+<td style="text-align: right;">≥213.66</td>
+<td style="text-align: right;">138.90 to 307.82</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">69/0/181</td>
+<td style="text-align: right;">27.60%</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td>D greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">209.15</td>
+<td style="text-align: right;">≥220.26</td>
+<td style="text-align: right;">147.50 to 336.43</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">76/0/174</td>
+<td style="text-align: right;">30.40%</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>D sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">177.05</td>
+<td style="text-align: right;">≥188.64</td>
+<td style="text-align: right;">135.82 to 264.15</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">49/0/201</td>
+<td style="text-align: right;">19.60%</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>E greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">≥294.14</td>
+<td style="text-align: right;">227.05 to ≥360.00</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">161/0/89</td>
+<td style="text-align: right;">64.40%</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr>
+<td>E sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">255.25</td>
+<td style="text-align: right;">≥242.45</td>
+<td style="text-align: right;">156.18 to ≥360.00</td>
+<td style="text-align: right;">≥360.00</td>
+<td style="text-align: right;">106/0/144</td>
+<td style="text-align: right;">42.40%</td>
+<td style="text-align: right;">86</td>
+</tr>
+</tbody>
+</table>
+<p>A uses a list of 16 obstacles. B uses a 2.8 s radar. Both start training episodes at launch. C adds practice in later stages. D uses that schedule on eight courses. E uses C’s 128 courses and zeros the part of the radar beyond 1.2 s. B through E have identical parameter counts and paired initial weights.</p>
+<h2>How consistent was the result?</h2>
+<table>
+<thead>
+<tr>
+<th>Greedy flights above 300.0 s out of 50</th>
+<th style="text-align: right;">11</th>
+<th style="text-align: right;">29</th>
+<th style="text-align: right;">47</th>
+<th style="text-align: right;">73</th>
+<th style="text-align: right;">101</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A · List</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>B · Radar</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>C · Mixed starts</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>D · Eight courses</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>E · Short radar</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">34</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Representation.</strong> A’s longest test flight lasted 12.1 s across either rule. B exceeded the target on 80 greedy flights. The comparison changes the encoder, model family and parameter count together.</li>
+<li><strong>Starting stage.</strong> B reached the river on 226 greedy flights. All 226 continued into Endless Forest. C exceeded the target 12 more times than B, with per-seed differences of +6, +7, +4, 0 and −5. No greedy river ceiling appeared here.</li>
+<li><strong>Sensor range.</strong> E exceeded C’s greedy count in all five pairs, by 21, 2, 14, 6 and 26 flights. Every held-out course had at least one E success and seven had all five. Choosing a different network for each course after seeing the outcome is not a deployable policy. The results do not identify why reducing the range helped.</li>
+<li><strong>Course reuse.</strong> With times capped at 360 s, D averaged 304.34 s on its eight training courses and 220.26 s on the test courses under greedy control. C averaged 246.30 s and 239.26 s respectively on those same sets. This is a generalisation gap under a fixed terrain profile. It does not establish that D stored a command tape.</li>
+</ul>
+<p>The 250 flights in an arm share networks and courses. The five training seeds are the independent training replications. Model selection and uncertainty should respect both sources of dependence.</p>
+<p><img alt="Survival across six stages" src="survival_stages.svg" /></p>
+<h2>Where the policies failed</h2>
+<p>Each column shows the percentage still flying through the named second, after the contact check. In the final column, survivors are right-censored. The 300 s survival column includes B’s one greedy tie.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">25</th>
+<th style="text-align: right;">50</th>
+<th style="text-align: right;">75</th>
+<th style="text-align: right;">100</th>
+<th style="text-align: right;">125</th>
+<th style="text-align: right;">145</th>
+<th style="text-align: right;">300</th>
+<th style="text-align: right;">360</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idle</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>reactive</td>
+<td style="text-align: right;">4.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>pilot</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">96.0%</td>
+</tr>
+<tr>
+<td>A greedy</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>A sampled</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+<tr>
+<td>B greedy</td>
+<td style="text-align: right;">97.6%</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">83.2%</td>
+<td style="text-align: right;">32.4%</td>
+<td style="text-align: right;">21.2%</td>
+</tr>
+<tr>
+<td>B sampled</td>
+<td style="text-align: right;">94.4%</td>
+<td style="text-align: right;">90.4%</td>
+<td style="text-align: right;">86.8%</td>
+<td style="text-align: right;">86.8%</td>
+<td style="text-align: right;">83.2%</td>
+<td style="text-align: right;">73.2%</td>
+<td style="text-align: right;">25.6%</td>
+<td style="text-align: right;">16.0%</td>
+</tr>
+<tr>
+<td>C greedy</td>
+<td style="text-align: right;">97.6%</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">88.4%</td>
+<td style="text-align: right;">88.4%</td>
+<td style="text-align: right;">88.4%</td>
+<td style="text-align: right;">80.0%</td>
+<td style="text-align: right;">36.8%</td>
+<td style="text-align: right;">30.0%</td>
+</tr>
+<tr>
+<td>C sampled</td>
+<td style="text-align: right;">96.8%</td>
+<td style="text-align: right;">92.0%</td>
+<td style="text-align: right;">87.6%</td>
+<td style="text-align: right;">87.6%</td>
+<td style="text-align: right;">85.6%</td>
+<td style="text-align: right;">70.8%</td>
+<td style="text-align: right;">27.6%</td>
+<td style="text-align: right;">18.4%</td>
+</tr>
+<tr>
+<td>D greedy</td>
+<td style="text-align: right;">94.8%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">84.0%</td>
+<td style="text-align: right;">76.0%</td>
+<td style="text-align: right;">30.4%</td>
+<td style="text-align: right;">20.0%</td>
+</tr>
+<tr>
+<td>D sampled</td>
+<td style="text-align: right;">92.8%</td>
+<td style="text-align: right;">85.6%</td>
+<td style="text-align: right;">78.4%</td>
+<td style="text-align: right;">78.4%</td>
+<td style="text-align: right;">77.6%</td>
+<td style="text-align: right;">68.8%</td>
+<td style="text-align: right;">19.6%</td>
+<td style="text-align: right;">10.0%</td>
+</tr>
+<tr>
+<td>E greedy</td>
+<td style="text-align: right;">99.2%</td>
+<td style="text-align: right;">96.8%</td>
+<td style="text-align: right;">94.8%</td>
+<td style="text-align: right;">94.8%</td>
+<td style="text-align: right;">94.8%</td>
+<td style="text-align: right;">90.0%</td>
+<td style="text-align: right;">64.4%</td>
+<td style="text-align: right;">58.0%</td>
+</tr>
+<tr>
+<td>E sampled</td>
+<td style="text-align: right;">96.0%</td>
+<td style="text-align: right;">91.2%</td>
+<td style="text-align: right;">88.0%</td>
+<td style="text-align: right;">86.4%</td>
+<td style="text-align: right;">85.2%</td>
+<td style="text-align: right;">79.6%</td>
+<td style="text-align: right;">42.4%</td>
+<td style="text-align: right;">34.4%</td>
+</tr>
+</tbody>
+</table>
+<p>Stage 1 starts in Glacier Crevasse. Alpine Basin starts at 25 s, Pine Forest at 50 s, Woodland River at 75 s, River Chicane at 100 s and Endless Forest at 125 s. Maximum speed of 108 m/s begins at 145 s. At 300 seconds the course has covered about 25.59 km.</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Pine</th>
+<th style="text-align: right;">Mountain bank</th>
+<th style="text-align: right;">River or chicane bank</th>
+<th style="text-align: right;">Deadwood</th>
+<th style="text-align: right;">Capped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>idle</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>uniform</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>reactive</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>pilot</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+</tr>
+<tr>
+<td>A greedy</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>A sampled</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>B greedy</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>B sampled</td>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>C greedy</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">75</td>
+</tr>
+<tr>
+<td>C sampled</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td>D greedy</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>D sampled</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">162</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>E greedy</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">92</td>
+<td style="text-align: right;">145</td>
+</tr>
+<tr>
+<td>E sampled</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">86</td>
+</tr>
+</tbody>
+</table>
+<h2>Search failures and close calls</h2>
+<p>The search pilot hit pines at 55.1 s on course 125049875 and 49.8 s on 1801301726. All ten greedy C flights on these two courses scored higher. One reached 360 s. Nine of ten sampled C flights scored higher. Across the four earlier development failures the corresponding counts were 19 of 20 under each rule. A higher score on a failed course only means the policy got farther.</p>
+<p>C flew farther from the centreline than the search pilot on all 250 equal-duration greedy comparisons. The mean absolute offsets were 9.03 m and 2.69 m. C11 on course 1558211737 passed a deadwood collision circle by <strong>0.392 mm</strong> at 354.93 s, then reached the cutoff. This clearance is relative to the simulated hitbox, with the game’s built-in forgiveness. The <a href="test_summary.csv">supplement</a> gives the independent spot checks, the distribution of offsets and the three held-turn tests.</p>
+<p><img alt="Development, course reuse and geometry" src="diagnostics_grid.svg" /></p>
+<h2>Evidence and limits</h2>
+<p>The pre-training gate matched all 568,552 stock frames on the 30 development probes. A second disposable Unity project replayed each final action tape using the original runtime. Discrete comparisons cover displayed tenths, impact status, frame and substep, stage, collision type, obstacle identity and trace length. Continuous comparisons cover elapsed time, lateral position, route distance, speed and steering.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th style="text-align: right;">Flights</th>
+<th style="text-align: right;">Commands</th>
+<th style="text-align: right;">Frames</th>
+<th style="text-align: right;">Substeps</th>
+<th style="text-align: right;">Discrete errors</th>
+<th style="text-align: right;">Max state Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PPO</td>
+<td style="text-align: right;">2500</td>
+<td style="text-align: right;">4,622,971</td>
+<td style="text-align: right;">27,732,100</td>
+<td style="text-align: right;">55,463,211</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td>Controls</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">185,114</td>
+<td style="text-align: right;">1,110,258</td>
+<td style="text-align: right;">2,220,450</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr>
+<td>All</td>
+<td style="text-align: right;">2700</td>
+<td style="text-align: right;">4,808,085</td>
+<td style="text-align: right;">28,842,358</td>
+<td style="text-align: right;">57,683,661</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<p>The result covers these launches, this 10 Hz control schedule and this app revision. It does not validate arbitrary steering rates, a different terrain backdrop, device latency, a pixel-input controller or an uncapped record. <a href="replay.csv">Per-flight evidence</a> · <a href="final.csv">All test statistics</a> · <a href="main.json">Locked configuration</a></p></html>

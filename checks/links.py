@@ -16,7 +16,10 @@ DIARY = [
     "/2026/12/16/how-to-earn-16-points-without-opening-a-door/",
     "/2026/12/17/are-we-straying-from-gods-light/",
     "/2026/12/18/turning-off-the-lights/",
+    "/2026/12/18/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks/",
+    "/2026/12/18/my-son-beat-me-at-my-own-game-the-details/",
 ]
+MARL = ["/2026/12/18/the-moving-floor-why-ppo-loses-its-footing-against-another-learner/"]
 DECEPTION = [
     "/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/",
     "/2026/12/02/can-you-spot-the-lie-before-llama-sends-it/",
@@ -29,6 +32,7 @@ CYBER = [
     "/2022/03/18/writing-aes-in-c-fips-197/",
 ]
 SHELVES = {
+    "/series/marl-diary/": MARL,
     "/series/rl-diary/": DIARY,
     "/series/deception-experiments/": DECEPTION,
     "/series/cybersecurity/": CYBER,

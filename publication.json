@@ -1,5 +1,72 @@
 [
   {
+    "post": "posts/the-moving-floor-why-ppo-loses-its-footing-against-another-learner.md",
+    "media": [
+      "media/2026/12/README.md",
+      "media/2026/12/moving-floor/REPORT.md",
+      "media/2026/12/moving-floor/config.json",
+      "media/2026/12/moving-floor/king_call_check.csv",
+      "media/2026/12/moving-floor/kuhn_bots.json",
+      "media/2026/12/moving-floor/kuhn_curves.csv",
+      "media/2026/12/moving-floor/kuhn_exploitability_and_strategies.png",
+      "media/2026/12/moving-floor/kuhn_exploitability_and_strategies.svg",
+      "media/2026/12/moving-floor/kuhn_final_strategies.csv",
+      "media/2026/12/moving-floor/preflight.json",
+      "media/2026/12/moving-floor/replication.json",
+      "media/2026/12/moving-floor/rps_curves.csv",
+      "media/2026/12/moving-floor/rps_orbits.json",
+      "media/2026/12/moving-floor/rps_simplex_and_exploitability.png",
+      "media/2026/12/moving-floor/rps_simplex_and_exploitability.svg",
+      "media/2026/12/moving-floor/runtime.json",
+      "media/2026/12/moving-floor/summary.csv",
+      "media/2026/12/moving-floor/verification.json",
+      "media/2026/12/moving-floor/visits.csv"
+    ]
+  },
+  {
+    "post": "posts/my-son-beat-me-at-my-own-game-the-details.md",
+    "media": [
+      "media/2026/12/proximity/SUPPLEMENT.md",
+      "media/2026/12/proximity/code.zip",
+      "media/2026/12/proximity/curves.csv",
+      "media/2026/12/proximity/diagnostics_grid.png",
+      "media/2026/12/proximity/diagnostics_grid.svg",
+      "media/2026/12/proximity/lines.csv",
+      "media/2026/12/proximity/lines_matched.csv",
+      "media/2026/12/proximity/main.json",
+      "media/2026/12/proximity/manifest.csv",
+      "media/2026/12/proximity/replay.csv",
+      "media/2026/12/proximity/report.html",
+      "media/2026/12/proximity/training.csv",
+      "media/2026/12/proximity/weights.csv"
+    ]
+  },
+  {
+    "post": "posts/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks.md",
+    "media": [
+      "media/2026/12/proximity/branches.csv",
+      "media/2026/12/proximity/course_seeds.py",
+      "media/2026/12/proximity/episodes.csv",
+      "media/2026/12/proximity/final.csv",
+      "media/2026/12/proximity/flight_scrubber.json",
+      "media/2026/12/proximity/graze_replay.csv",
+      "media/2026/12/proximity/held.csv",
+      "media/2026/12/proximity/hook_proximity.png",
+      "media/2026/12/proximity/integrity.csv",
+      "media/2026/12/proximity/native_notes.md",
+      "media/2026/12/proximity/network_eyes-phone.svg",
+      "media/2026/12/proximity/network_eyes.png",
+      "media/2026/12/proximity/network_eyes.svg",
+      "media/2026/12/proximity/planner_failures.csv",
+      "media/2026/12/proximity/survival_stages.png",
+      "media/2026/12/proximity/survival_stages.svg",
+      "media/2026/12/proximity/swaps.csv",
+      "media/2026/12/proximity/test_summary.csv",
+      "media/2026/12/proximity/unit_checks.csv",
+      "media/2026/12/proximity/widget_checks.json"
+    ]
+  },
+  {
     "post": "posts/turning-off-the-lights.md",
     "media": [
       "media/2026/12/memory/audit.csv",

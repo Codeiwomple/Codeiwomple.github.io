@@ -40,6 +40,21 @@ def local_evidence(out, article_url):
     shutil.copytree(target / "evidence", out / "review/garden-passes/evidence", copy_function=os.link)
 
 
+def proximity_videos(out):
+    """Only the four recordings come from the checksum-pinned release asset."""
+    bundle = ROOT / "proximity.zip"
+    if not bundle.is_file() and not os.environ.get("GITHUB_ACTIONS"):
+        print("No local proximity.zip. Pages supplies the recordings in CI.")
+        return
+    folder = Path("media/2026/12/proximity")
+    with bundle.open("rb") as source:
+        if hashlib.file_digest(source, "sha256").hexdigest() != "27804e56dd411806e6612487929563b45c9215f1c7ef6a51b27400ab4c4d5996":
+            raise ValueError("Proximity archive checksum mismatch")
+        with ZipFile(source) as archive:
+            for name in ("e11_full_raw", "e11_full_hud", "e11_linkedin_reel", "c11_graze_slowmo"):
+                archive.extract(str(folder / f"{name}.mp4"), out)
+
+
 def main():
     articles = json.loads((ROOT / "publication.json").read_text())
     names = [row["post"] for row in articles]
@@ -69,8 +84,15 @@ def main():
         review_urls["doorkey"] = "/2026/12/16/how-to-earn-16-points-without-opening-a-door/"
         review_urls["interlude-01"] = "/2026/12/17/are-we-straying-from-gods-light/"
         review_urls["memory"] = "/2026/12/18/turning-off-the-lights/"
+        review_urls["proximity"] = "/2026/12/18/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks/"
+        review_urls["proximity/part-2"] = "/2026/12/18/my-son-beat-me-at-my-own-game-the-details/"
+        review_urls["moving-floor"] = "/2026/12/18/the-moving-floor-why-ppo-loses-its-footing-against-another-learner/"
         redirects = {f"review/{name}": url for name, url in review_urls.items()}
         redirects.update({"about": "/", "notes": "/"})
+        proximity_videos(out)
+        for video in (out / "media/2026/12/proximity").glob("e11_full_*.mp4"):
+            media_path = video.relative_to(out)
+            redirects[f"review/proximity/{media_path}"] = f"/{media_path}"
         for path, destination in redirects.items():
             page = out / path / "index.html"
             page.parent.mkdir(parents=True, exist_ok=True)
@@ -79,6 +101,7 @@ def main():
                 '<!doctype html><html lang="en"><meta charset="utf-8"><title>Page moved</title>'
                 '<link rel="icon" href="/theme/icon.svg" type="image/svg+xml">'
                 f'<link rel="canonical" href="https://codeiwomple.github.io{destination}">'
+                f'<script>if (location.hash || location.search) location.replace("{destination}"+location.search+location.hash)</script>'
                 f'<meta http-equiv="refresh" content="0;url={destination}">'
                 f'<a href="{destination}">{label}</a></html>'
             )
@@ -87,6 +110,14 @@ def main():
         shutil.copyfile(out / "media/2026/12/two-fives/six-dice.svg", out / "review/two-fives/six-dice.svg")
         # Preserve direct links from the unlisted Memory review as well.
         shutil.copytree(out / "media/2026/12/memory", out / "review/memory/media/2026/12/memory", copy_function=os.link)
+        # Preserve review media links without duplicating the two six-minute recordings.
+        for name in ("proximity", "moving-floor"):
+            folder = Path("media/2026/12") / name
+            alias = out / "review" / name / folder
+            shutil.copytree(out / folder, alias, copy_function=os.link, dirs_exist_ok=True,
+                            ignore=shutil.ignore_patterns("e11_full_*.mp4"))
+            if name == "moving-floor":
+                os.link(out / folder.parent / "README.md", alias.parent / "README.md")
         local_evidence(out, review_urls["garden-passes"])
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.

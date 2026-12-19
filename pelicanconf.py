@@ -75,9 +75,16 @@ def article_body(article):
     if getattr(article, "series", None) and getattr(article, "series_label", None):
         original = f'<p class="kicker">{article.series} / {article.series_label}</p>'
         body = article.content.replace(original, "", 1)
-        if article.slug == "turning-off-the-lights":
-            for label in ("Main and long corridor scores", "Main test scores by seed"):
-                body = body.replace("<table>", f'<table tabindex="0" aria-label="{label}">', 1)
+        table_labels = {
+            "turning-off-the-lights": ("Main and long corridor scores", "Main test scores by seed"),
+            "my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks": ("Flight scoreboard",),
+            "my-son-beat-me-at-my-own-game-the-details": (
+                "Lessons from earlier episodes", "Five experimental arms", "Test flight scoreboard", "Unity replay audit"),
+            "the-moving-floor-why-ppo-loses-its-footing-against-another-learner": (
+                "Biased Rock-Paper-Scissors results", "Kuhn Poker results", "Betting and calling rates"),
+        }
+        for label in table_labels.get(article.slug, ()):
+            body = body.replace("<table>", f'<table tabindex="0" aria-label="{label}">', 1)
         return body
     return article.content
 

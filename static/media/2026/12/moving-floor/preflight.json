@@ -1,0 +1,20 @@
+{
+  "config_sha256": "dc8dc5b59123ab3d75185e23b0dff48659cd78b3ed11449ac788be2557928529",
+  "rps_symmetric_exploitability": [
+    0.0,
+    0.3333333333333333,
+    1.0,
+    1.0,
+    2.0
+  ],
+  "kuhn_nash_p1": -0.055555555555555525,
+  "kuhn_nash_exploitability": 5.551115123125783e-17,
+  "kuhn_profiles": 38,
+  "state_comparisons": 2204,
+  "payoff_comparisons": 48,
+  "max_state_error": 1.6653345369377348e-16,
+  "max_regret_error": 2.220446049250313e-16,
+  "max_nashconv_half_error": 1.1102230246251565e-16,
+  "max_value_error": 1.6653345369377348e-16,
+  "max_exploitability_error": 2.220446049250313e-16
+}

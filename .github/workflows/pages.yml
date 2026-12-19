@@ -30,33 +30,16 @@ jobs:
           path: evidence/
           retention-days: 1
           compression-level: 0
-      - name: Stage the unlisted proximity review
+      - name: Fetch pinned Proximity video archive
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/905572456 > proximity.zip
           echo '27804e56dd411806e6612487929563b45c9215f1c7ef6a51b27400ab4c4d5996  proximity.zip' | sha256sum --check
-          unzip -q proximity.zip -d proximity
-          test -s proximity/index.html
-          test -s proximity/part-2/index.html
       - uses: actions/upload-artifact@v4
         with:
-          name: proximity-review
-          path: proximity/
-          retention-days: 1
-          compression-level: 0
-      - name: Stage the unlisted moving-floor review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/906535486 > moving-floor.zip
-          echo 'ec145aedbfcc29b2793ea6a920036e0182bf19a4213e8bc0d81ccb2023a64c76  moving-floor.zip' | sha256sum --check
-          unzip -q moving-floor.zip -d moving-floor
-          test -s moving-floor/index.html
-      - uses: actions/upload-artifact@v4
-        with:
-          name: moving-floor-review
-          path: moving-floor/
+          name: proximity-videos
+          path: proximity.zip
           retention-days: 1
           compression-level: 0
 
@@ -71,6 +54,9 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: proximity-videos
       - run: python build.py
       - uses: actions/download-artifact@v4
         with:
@@ -78,14 +64,6 @@ jobs:
           path: output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence
       - name: Preserve previously shared review evidence URLs
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
-      - uses: actions/download-artifact@v4
-        with:
-          name: proximity-review
-          path: output/review/proximity
-      - uses: actions/download-artifact@v4
-        with:
-          name: moving-floor-review
-          path: output/review/moving-floor
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output

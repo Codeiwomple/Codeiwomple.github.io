@@ -151,7 +151,7 @@ def inspect(browser, base, width):
                     links = shelf_links[series] = routes(page, target)
                     assert [url for url in links if url in parent] == entries
                     labels = page.locator(target + ' .entry-kicker').all_text_contents()
-                    expected = ['01', '02', 'Interlude 01', '03'] if series == SERIES else [
+                    expected = ['01', '02', 'Interlude 01', '03', '04', '05'] if series == SERIES else [
                         f'{i+1:02}' for i in range(len(entries))]
                     assert [labels[links.index(url)] for url in entries] == expected
                     assert page.locator(target + ' .entry-summary').count() >= len(entries)

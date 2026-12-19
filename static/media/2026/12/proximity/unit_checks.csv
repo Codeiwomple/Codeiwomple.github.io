@@ -1,0 +1,7 @@
+check,n,passed
+GAE impact / truncation / rollout end,6,1
+"random start sample, all 180 substeps safe",360,1
+myopic tail exactly zero,512,1
+observations invariant to removal beyond horizon,300,1
+nearest sorted 16 agree with independent array sort,100,1
+"random streams, vector / scalar, reward",512,1
