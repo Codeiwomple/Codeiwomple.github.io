@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Wingsuit pilot banking over a pine valley</title>
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#176365"/></pattern>
+    <g id="fir" stroke="#176365" stroke-width="1.5">
+      <path d="M0 0v-6m0-24-7 13h4l-6 7h5l-7 6H11l-7-6h5l-6-7h4Z" fill="#d0e3dd"/>
+      <path d="M0-26v22h10l-7-6h5l-6-7h4Z" fill="url(#hatch)" stroke="none"/>
+    </g>
+    <g id="wing">
+      <path d="M72 26Q64 25 53 31L23 45l2 7q22-1 45 16Z" fill="#a6cfc4" stroke-width="2"/>
+      <path d="m27 51 43-12v28Q46 50 27 51Z" fill="url(#hatch)" stroke="none"/>
+      <path d="M70 48 39 52l28 5-7 26 6 2 14-29V30L69 27l-7 10Z" fill="#176365"/>
+      <path d="M72 26Q64 25 53 31L23 45l3 7 41-15L79 40" fill="#f8f7f2" stroke-width="1.8"/>
+      <path d="m26 51-9 2q-6 0-1-4l7-4Zm17-15 4 8 6-2-4-9Z" fill="#b44c33"/>
+      <path d="m69 50-9 32 7 2 13-23" fill="#f8f7f2" stroke-width="1.8"/>
+      <path d="m60 81-4 6q-1 4 4 3l7-7Z" fill="#132d3c"/>
+    </g>
+  </defs>
+  <path d="M6 64 36 30 61 55 89 40l22 12 19-28 25 33M19 50l12-6 3 4 7-9 9 5m67 0 8-6 5 3 6-8 6 6M10 85h140M38 90h83m-19 5h24" stroke="#8bb3af" stroke-width="1.4"/>
+  <use href="#fir" x="21" y="85"/><use href="#fir" transform="translate(39 85) scale(.68)"/>
+  <use href="#fir" transform="translate(147 85) scale(.72)"/><use href="#fir" transform="translate(112 85) scale(.52)"/>
+  <g transform="rotate(21 80 51)">
+    <path d="M61 84 80 32l19 52Q80 78 61 84Z" fill="#a6cfc4" stroke-width="2"/>
+    <use href="#wing"/><use href="#wing" transform="translate(160 0) scale(-1 1)"/>
+    <rect x="70" y="28" width="20" height="29" rx="6" fill="#176365" stroke-width="2"/>
+    <path d="m74 37 6 6 6-6m-12 9 6 6 6-6" stroke="#f8f7f2" stroke-width="2"/>
+    <ellipse cx="80" cy="21" rx="10" ry="11" fill="#b44c33" stroke-width="2"/>
+    <path d="M71 20q9-8 18 0v3q-9-5-18 0Z" fill="#132d3c"/>
+    <path d="m75 16 4-2" stroke="white" stroke-width="2"/>
+    <path d="M49 67v12m0 6v4m62-20v12M80 87v13" stroke="#176365" stroke-width="1.5"/>
+  </g>
+</svg>

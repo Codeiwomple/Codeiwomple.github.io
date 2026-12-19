@@ -8,6 +8,7 @@ Series: MARL diary
 Series_slug: marl-diary
 Series_order: 1
 Series_label: 01
+Sketch: kuhn
 Entry: 01
 Shareimage: media/2026/12/moving-floor/rps_simplex_and_exploitability.png
 Summary: Put two PPO learners in the same room and the ground stops holding still. Testing Independent PPO against Tabular CFR and CFR+ on Biased Rock-Paper-Scissors and Kuhn Poker exposed endless limit cycles, a misleadingly flat self-play reward curve, and five neural networks that quietly forgot how to call with the best card in the deck.

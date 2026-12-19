@@ -8,6 +8,7 @@ Series: RL diary
 Series_slug: rl-diary
 Series_order: 5
 Series_label: 05
+Sketch: radar
 Entry: 05
 Shareimage: media/2026/12/proximity/diagnostics_grid.png
 Summary: The engineering teardown behind Episode 4: cloning Unity physics into Numba with zero drift, catching three sneaky traps in my own game code, carrying forward the PPO fixes from Episodes 1 to 3, and dissecting why a shorter radar beat my flagship network on every seed.

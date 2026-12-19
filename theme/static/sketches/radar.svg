@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>Two aligned radar layers for tree trunks and canyon banks</title>
+  <defs>
+    <pattern id="grid" width="16" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0 16 8M0 8 16 0" stroke="#8db5b0"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#176365"/></pattern>
+    <path id="plane" d="M80 4 144 36 80 68 16 36Z"/>
+    <g id="sheet">
+      <path d="M16 36v4l64 32 64-32v-4" fill="#a6cfc4" stroke-width="1.7"/>
+      <use href="#plane" fill="#f8f7f2"/>
+      <use href="#plane" fill="url(#grid)" stroke-width="2"/>
+    </g>
+    <path id="bank" d="M16 36 80 4l16 8-16 8-8-4-16 8 8 4-16 8 8 4-16 8Z"/>
+    <path id="trunk" d="M0 0 8-4 16 0 8 4Z" fill="#b44c33" stroke="#863522"/>
+  </defs>
+  <path d="M7 36h146M7 63h146M16 16v67m128 0V16M80 1v102" stroke="#99bcb8" stroke-dasharray="3 3"/>
+  <g transform="translate(0 28)">
+    <use href="#sheet"/>
+    <use href="#bank" fill="#56918c"/>
+    <use href="#bank" transform="rotate(180 80 36)" fill="#176365"/>
+    <use href="#bank" fill="url(#hatch)"/>
+    <path d="M64 60 80 55 96 60 80 49Z" fill="#b44c33" stroke-width="1.5"/>
+  </g>
+  <path d="M16 36v28m32-12v28m64-28v28m32-44v28" stroke-dasharray="3 3" stroke-width="1.4"/>
+  <use href="#sheet"/>
+  <use href="#trunk" x="72" y="16"/><use href="#trunk" x="80" y="20"/>
+  <use href="#trunk" x="48" y="28"/><use href="#trunk" x="104" y="32"/>
+  <use href="#trunk" x="96" y="36"/><use href="#trunk" x="72" y="40"/>
+  <use href="#trunk" x="48" y="44"/>
+  <path d="M80 51C100 42 90 34 77 32S65 20 75 12" stroke="#176365" stroke-width="2" stroke-dasharray="3 4"/>
+  <path d="M68 62 80 57 92 62 80 48Z" fill="#176365" stroke-width="1.6"/>
+  <path d="M7 44v12m-3-3 3 3 3-3m140-9v12m-3-3 3 3 3-3" stroke="#b44c33" stroke-width="1.6"/>
+</svg>
