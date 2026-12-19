@@ -86,7 +86,6 @@ def main():
         review_urls["memory"] = "/2026/12/18/turning-off-the-lights/"
         review_urls["proximity"] = "/2026/12/18/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks/"
         review_urls["proximity/part-2"] = "/2026/12/18/my-son-beat-me-at-my-own-game-the-details/"
-        review_urls["moving-floor"] = "/2026/12/18/the-moving-floor-why-ppo-loses-its-footing-against-another-learner/"
         redirects = {f"review/{name}": url for name, url in review_urls.items()}
         redirects.update({"about": "/", "notes": "/"})
         proximity_videos(out)
@@ -111,13 +110,9 @@ def main():
         # Preserve direct links from the unlisted Memory review as well.
         shutil.copytree(out / "media/2026/12/memory", out / "review/memory/media/2026/12/memory", copy_function=os.link)
         # Preserve review media links without duplicating the two six-minute recordings.
-        for name in ("proximity", "moving-floor"):
-            folder = Path("media/2026/12") / name
-            alias = out / "review" / name / folder
-            shutil.copytree(out / folder, alias, copy_function=os.link, dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns("e11_full_*.mp4"))
-            if name == "moving-floor":
-                os.link(out / folder.parent / "README.md", alias.parent / "README.md")
+        folder = Path("media/2026/12/proximity")
+        shutil.copytree(out / folder, out / "review/proximity" / folder, copy_function=os.link,
+                        dirs_exist_ok=True, ignore=shutil.ignore_patterns("e11_full_*.mp4"))
         local_evidence(out, review_urls["garden-passes"])
         (out / ".nojekyll").touch()
         # Only replace this generated directory, and only after a successful build.

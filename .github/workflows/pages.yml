@@ -42,18 +42,20 @@ jobs:
           path: proximity.zip
           retention-days: 1
           compression-level: 0
-      - name: Stage the unlisted leaving-the-lookup-table review
+      - name: Stage the unlisted MARL reviews
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/907588098 > leaving-the-lookup-table.zip
-          echo '4572fa3538355fb5e11f513a31b31a480ee3988af68b3cbdd72c4df208e12315  leaving-the-lookup-table.zip' | sha256sum --check
-          unzip -q leaving-the-lookup-table.zip -d leaving-the-lookup-table
-          test -s leaving-the-lookup-table/index.html
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/907864118 > marl.zip
+          echo '972f564fb155b3f9358ee2bdfea00566528ec84eb82370cf944bafcc39c80f63  marl.zip' | sha256sum --check
+          unzip -q marl.zip -d marl
+          for slug in marl-diary moving-floor marl-interlude-01 leaving-the-lookup-table; do
+            grep -q 'noindex,nofollow' "marl/$slug/index.html"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: leaving-the-lookup-table-review
-          path: leaving-the-lookup-table/
+          name: marl-review
+          path: marl/
           retention-days: 1
           compression-level: 0
 
@@ -80,8 +82,8 @@ jobs:
         run: cp -al output/2026/12/02/how-do-you-catch-a-language-model-in-a-lie/evidence output/review/garden-passes/evidence
       - uses: actions/download-artifact@v4
         with:
-          name: leaving-the-lookup-table-review
-          path: output/review/leaving-the-lookup-table
+          name: marl-review
+          path: output/review
       - uses: actions/upload-pages-artifact@v3
         with:
           path: output
