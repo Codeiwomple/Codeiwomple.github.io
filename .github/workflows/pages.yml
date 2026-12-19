@@ -46,8 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/907494360 > leaving-the-lookup-table.zip
-          echo 'f31d7328821e939b190b3a35f6af7bce421c069bbd346344208fa465306ecc01  leaving-the-lookup-table.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/907588098 > leaving-the-lookup-table.zip
+          echo '4572fa3538355fb5e11f513a31b31a480ee3988af68b3cbdd72c4df208e12315  leaving-the-lookup-table.zip' | sha256sum --check
           unzip -q leaving-the-lookup-table.zip -d leaving-the-lookup-table
           test -s leaving-the-lookup-table/index.html
       - uses: actions/upload-artifact@v4
