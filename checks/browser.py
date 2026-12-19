@@ -6,7 +6,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-from links import DECEPTION, DIARY, ORIGIN, OUT, SHELVES, serve
+from links import DECEPTION, DIARY, MARL, ORIGIN, OUT, SHELVES, serve
 
 SHOTS = Path(sys.argv[1] if len(sys.argv) > 1 else "screenshots")
 MEDIA = OUT / "media/2026/12/doorkey"
@@ -174,8 +174,12 @@ def inspect(browser, base, width):
                     links = shelf_links[series] = routes(page, target)
                     assert [url for url in links if url in parent] == entries
                     labels = page.locator(target + ' .entry-kicker').all_text_contents()
-                    expected = ['01', '02', 'Interlude 01', '03', '04', '05'] if series == SERIES else [
-                        f'{i+1:02}' for i in range(len(entries))]
+                    if series == SERIES:
+                        expected = ['01', '02', 'Interlude 01', '03', '04', '05']
+                    elif entries == MARL:
+                        expected = ['01', 'Interlude 01']
+                    else:
+                        expected = [f'{i+1:02}' for i in range(len(entries))]
                     assert [labels[links.index(url)] for url in entries] == expected
                     assert page.locator(target + ' .entry-summary').count() >= len(entries)
                 if width == 1440:
@@ -195,6 +199,10 @@ def inspect(browser, base, width):
             group = shelf_links[parent[route]]
             pos = group.index(route)
             assert routes(page, '.neighbours a') == group[max(0,pos-1):pos] + group[pos+1:pos+2]
+        if route == MARL[1]:
+            assert routes(page, '.prose a') == [MARL[0]]
+            assert page.locator('.prose math').count() == 12
+            assert '$' not in page.locator('.prose').text_content()
         if route in DIARY:
             i = DIARY.index(route)
             if i == 0:

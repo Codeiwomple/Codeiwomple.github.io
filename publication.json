@@ -1,5 +1,9 @@
 [
   {
+    "post": "posts/game-theory-without-the-hollywood-lighting.md",
+    "media": []
+  },
+  {
     "post": "posts/the-moving-floor-why-ppo-loses-its-footing-against-another-learner.md",
     "media": [
       "media/2026/12/README.md",

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-linejoin="round" stroke-linecap="round">
+  <title>A traffic light coordinating two cars at a crossroads</title>
+  <defs>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 4 0" stroke="#176365" stroke-width=".9"/>
+    </pattern>
+    <g id="car" stroke-width="1.6">
+      <rect x="-7" y="-13" width="14" height="26" rx="4" fill="currentColor"/>
+      <path d="M-5-7Q0-9 5-7L4-3H-4ZM-4 5h8l1 4H-5Z" fill="#f8f7f2" stroke-width="1"/>
+      <path d="M-5-1v4m10-4v4" stroke="#f8f7f2" stroke-width=".9"/>
+    </g>
+    <g id="lens">
+      <circle r="9.4" fill="currentColor" stroke-width="1.6"/>
+      <path d="M-5 0q0-4 4-5" stroke="#f8f7f2" stroke-width="2"/>
+      <path d="M-11-4q11-11 22 0" stroke-width="2.5"/>
+    </g>
+  </defs>
+  <path d="M45 29h26q6 0 6-6V7m47 0v16q0 6 6 6h22M45 75h26q6 0 6 6v15m47 0V81q0-6 6-6h22" stroke="#486475" stroke-width="1.7"/>
+  <path d="M45 26h25q4 0 4-4V7h-6v13H45Zm82-19v15q0 4 4 4h21v-6h-19V7ZM45 78h25q4 0 4 4v14h-6V84H45Zm82 18V82q0-4 4-4h21v6h-19v12Z" fill="url(#hatch)" stroke="none"/>
+  <path d="M100.5 3v96M45 52h109" stroke="#8db5b0" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <path d="M89 90V16" stroke="#176365" stroke-width="2.5" stroke-dasharray="4 5"/>
+  <path d="M89 8 82 22l7-3 7 3Z" fill="#176365" stroke="#176365"/>
+  <use href="#car" color="#176365" x="89" y="47"/>
+  <path d="M126 55v17" stroke="#b44c33" stroke-width="3.5"/>
+  <use href="#car" color="#b44c33" transform="translate(142 63) rotate(-90)"/>
+  <path d="M10 94h46m-35 4h24m-13-95v88" stroke="#8db5b0"/>
+  <path d="M29 75h8v14l6 2v3H23v-3l6-2Z" fill="#a6cfc4" stroke-width="1.8"/>
+  <rect x="20" y="10" width="33" height="72" rx="6" fill="#a6cfc4" stroke-width="2"/>
+  <rect x="20" y="10" width="33" height="72" rx="6" fill="url(#hatch)"/>
+  <rect x="14" y="7" width="33" height="73" rx="5" fill="#f8f7f2" stroke-width="2.2"/>
+  <use href="#lens" color="#b44c33" x="30.5" y="21"/>
+  <use href="#lens" color="#d0e3dd" x="30.5" y="43.5"/>
+  <use href="#lens" color="#176365" x="30.5" y="66"/>
+  <path d="M9 59 5 55m3 11H2m7 7-4 4" stroke="#176365" stroke-width="2"/>
+</svg>
