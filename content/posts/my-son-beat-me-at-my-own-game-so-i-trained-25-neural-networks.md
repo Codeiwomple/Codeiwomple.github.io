@@ -12,7 +12,7 @@ Sketch: wingsuit
 Featured: true
 Entry: 04
 Shareimage: media/2026/12/proximity/hook_proximity.png
-Summary: My son beat me at my own iPhone wingsuit game with a 300-second run. I spent a weekend cloning the physics engine and training 25 neural networks to settle the score. Along the way, the first-draft AI flew worse than letting go of the phone, and blinding the far half of the sensor somehow doubled the win rate.
+Summary: My son beat me at my own iPhone wingsuit game with a 300-second run. I spent a weekend cloning the physics engine and training 25 neural networks to settle the score. Along the way, the first-draft AI flew worse than letting go of the phone, and blinding the far half of the sensor somehow increased the win rate.
 
 <style>
 .prose > .ep4-figure {width:100%;max-width:900px!important}
@@ -28,26 +28,26 @@ Summary: My son beat me at my own iPhone wingsuit game with a 300-second run. I 
 }
 </style>
 
-I built an iPhone wingsuit game called [*Proximity*](https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339). Then my son casually beat me at my own game with a run of roughly 300 seconds.
+Me and my kids built an iPhone wingsuit game called [*Proximity*](https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339). Then my son casually beat me at my own game with a run of roughly 300 seconds.
 
-A normal person might practise, or simply admit defeat. I turned to reinforcement learning to help preserve nature's hierarchy: cloning the Unity physics engine over a weekend, firing up my laptop GPU, and training 25 neural networks across 314.6 million steering decisions to settle the score.
+A normal person might practise, or simply admit defeat. I turned to reinforcement learning to help preserve nature's hierarchy: cloning the Unity physics engine over a weekend, firing up my laptop GPU, and training 25 neural networks across >300 million steering decisions to settle the score.
 
-Before anyone calls child protective services on the benchmarking methodology, let me get the fair-fight disclaimer out of the way immediately. He flew for five minutes with two thumbs on a phone screen looking at 3D graphics. I gave my neural networks a clean geometric radar built directly from the game's collision geometry, clicking left, neutral, or right ten times a second. This is an RL field notebook, not a fair fight. The 300-second line is simply a shared yardstick on the exact same physics, not a claim of human-equivalent vision, and no score went anywhere near a leaderboard.
+Before anyone calls social services on the benchmarking methodology, let me get the fair-fight disclaimer out of the way immediately. He flew for five minutes with two thumbs on a phone screen looking at 3D graphics. I gave my neural networks a clean geometric radar built directly from the game's collision geometry, clicking left, neutral, or right ten times a second. This is an RL field notebook, not a fair fight. The 300-second line is simply a shared yardstick on the exact same physics, not a claim of human-equivalent vision, and no score went anywhere near a leaderboard.
 
-Here is what one of the trained networks actually looks like flying the real Unity build past the five-minute mark. The clip speeds through the opening stages, drops to real time for the rock chicane, skips the middle of the forest, and drops back to real time as it crosses 300 seconds at 108 m/s (roughly 240 mph):
+Here is what one of the trained networks actually looks like flying the real Unity build past the five-minute mark. The clip is fast forwarded in places just to make it a bit more watchable:
 
 <figure class="ep4-figure" style="grid-column:1/-1;margin-inline:auto;max-width:100%">
 <video controls playsinline preload="metadata" poster="../../../../media/2026/12/proximity/hook_proximity.png" style="display:block;width:100%;height:auto;border:1px solid #dadbd0">
   <source src="../../../../media/2026/12/proximity/e11_linkedin_reel.mp4" type="video/mp4">
 </video>
-<figcaption>Real stock Unity 3D replay driven strictly from saved 10 Hz network commands, paired with the live Ego Radar HUD (54.8 s highlight cut; zero replay drift). · <a href="../../../../media/2026/12/proximity/e11_full_hud.mp4">Full 6-minute HUD video</a> · <a href="../../../../media/2026/12/proximity/e11_full_raw.mp4">Full raw gameplay</a></figcaption>
+<figcaption>Real stock Unity 3D replay driven strictly from saved 10 Hz network commands, paired with the live Ego Radar HUD (55 s highlight cut; zero replay drift). · <a href="../../../../media/2026/12/proximity/e11_full_hud.mp4">Full 6-minute HUD video</a> · <a href="../../../../media/2026/12/proximity/e11_full_raw.mp4">Full raw gameplay</a></figcaption>
 </figure>
 
-Below is what happened when I turned reinforcement learning loose on my own game, including the two predictions the data blew up and a 0.392-millimetre near miss at top speed. You can also read a more detailed, sciency companion post ([Part 2 · My son beat me at my own game: the details](../my-son-beat-me-at-my-own-game-the-details/)) that explains the inner workings in depth and applies the lessons from earlier entries in my RL diary.
+Below is what happened when I turned reinforcement learning loose on my own game, including the two predictions the data blew up and a 0.4-millimetre near miss at top speed. You can also read a more detailed, sciency companion post ([Part 2 · My son beat me at my own game: the details](../my-son-beat-me-at-my-own-game-the-details/)) that explains the inner workings in depth and applies the lessons from earlier entries in my RL diary.
 
 <h2 id="leaving-the-toy-box">1. The game (and the rules of the rematch)</h2>
 
-If you have not played [*Proximity*](https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339), the rules fit on a napkin. You pilot a wingsuit down a procedurally forested mountain. Forward motion is automatic and you cannot brake. You get three controls: **Left**, **Neutral**, or **Right**. Steering has momentum, so reversing direction takes a beat. There are no pickups, no extra lives, no near-miss bonus points, and no finish line. The first contact with a tree or canyon wall ends the run, and your score is simply how long you stayed alive, rounded down to tenths of a second.
+If you have not played [*Proximity*](https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339), the rules are pretty straightforward. You fly a wingsuit down a procedurally forested mountain. It's our take on the old school Jet Slalom game. Forward motion is automatic and you cannot brake. You get three controls: **Left**, **Neutral**, or **Right**. Steering has momentum, so reversing direction takes a beat. There are no pickups, no extra lives, no near-miss bonus points, and no finish line. The first contact with a tree or canyon wall ends the run, and your score is simply how long you stayed alive, rounded down to tenths of a second.
 
 Every 25 seconds, the mountain changes character:
 
@@ -58,19 +58,19 @@ Every 25 seconds, the mountain changes character:
 5. **River Chicane (`100–125 s`):** Rapid alternating rock shoulders narrowing the gorge.
 6. **Endless Forest (`125 s` onward):** Bare deadwood trunks with a much less forgiving hitbox. By 145 seconds, forward speed locks at **108 m/s**.
 
-Surviving 300.0 seconds means stringing together 3,000 consecutive steering decisions across **25.59 kilometres** of mountain. By the 360-second safety cutoff, the pilot has flown **32.07 kilometres**.
+Surviving 300.0 seconds means stringing together ~3,000 consecutive steering decisions across more than **25 kilometres** of simulated mountain. By the 360-second safety cutoff, the pilot has flown **32 km**.
 
-Running a live 3D game engine inside a training loop would have taken weeks, so I exported the exact mountain geometry and obstacle layouts out of Unity into a fast Python physics clone (about 1.8 hours of GPU training time for all 25 networks combined). To make sure the fast simulator never cheated by a single millimetre, I replayed **every single final test flight** back inside an unmodified copy of the real Unity game. Every frame matched bit for bit.
+Running a live 3D game engine inside a training loop would have taken weeks, so I exported the mountain geometry and obstacle layouts out of Unity into a fast Python physics clone (about 1.8 hours of GPU training time for all 25 networks combined). To make sure the fast simulator never cheated by a single millimetre, I replayed **every single final test flight** back inside an unmodified copy of the real Unity game. Every frame matched bit for bit.
 
 <h2 id="deliberate-design">2. Giving a neural network eyes</h2>
 
-When you train an AI on a textbook benchmark, someone has already decided what the network gets to see. On your own game, you have to build its eyes yourself.
+When you train an AI on a textbook benchmark, like in my previous posts, someone has already decided what the network gets to see. On your own game, you have to build its eyes yourself.
 
 There is one immediate catch with [*Proximity*](https://apps.apple.com/gb/app/proximity-find-your-line/id6831708339): between launch and Endless Forest, forward speed more than triples. Sixty metres ahead gives you nearly two seconds to react at the start, and barely half a second at top speed.
 
 So I tested two very different ways of showing the mountain to the same reinforcement learning algorithm (**PPO**), alongside a few tweaks to see what actually mattered:
 
-* **The Tree List (Arm A):** Hand the network a sorted table of the 16 nearest trees ahead (how far left or right, how far ahead in metres, and how wide), plus upcoming distances to the canyon walls and basic flight telemetry. Clean, obvious, and the first thing most engineers try.
+* **The Tree List (Arm A):** Hand the network a sorted table of the 16 nearest trees ahead (how far left or right, how far ahead in metres, and how wide), plus upcoming distances to the canyon walls and basic flight telemetry. Clean, obvious, and a logical first thing to try.
 * **The Full Radar (Arm B):** Project the next **2.8 seconds** of flight onto a small top-down grid centred on the pilot. One layer lights up trees; the second lights up canyon banks. Crucially, the vertical axis is **seconds away**, not metres. A tree one second ahead sits on the exact same row whether you are gliding at launch or screaming down Endless Forest at 108 m/s.
 * **Three targeted twists (Arms C, D, and E):** Using that exact same radar, I tested whether practising mid-course starts in later stages helped (**Arm C · Mixed starts**), what happened when a network only ever practised on 8 forests instead of 128 (**Arm D · Eight courses**), and what happened if I deliberately **masked the furthest 16 rows of the radar** so it could only see **1.2 seconds** ahead (**Arm E · Short radar**).
 
@@ -112,7 +112,7 @@ The short verdict: **yes, the neural networks beat 300 seconds.** The much bette
 <figcaption>Share of pilots still airborne from launch to 360 seconds. The rust line marks the approximate five-minute human record. · <a href="../../../../media/2026/12/proximity/episodes.csv">Flights</a> · <a href="../../../../media/2026/12/proximity/survival_stages.png">PNG</a></figcaption>
 </figure>
 
-Three results jumped straight off that chart:
+Three results stood out:
 
 **1. The "obvious" input flew worse than letting go of the phone.**
 Arm A (the sorted list of 16 nearest trees) completely flatlined. Its median flight lasted **4.10 seconds**, slightly worse than doing nothing at all (**4.75 seconds**), and its longest run out of 500 greedy and sampled attempts was **12.10 seconds**. Switching to the time-space radar in Arm B jumped median survival straight to **227.40 seconds**, clearing the five-minute mark on **80 of 250 flights**. How you show a world to a neural network matters enormously.
@@ -120,10 +120,10 @@ Arm A (the sorted list of 16 nearest trees) completely flatlined. Its median fli
 **2. Zero greedy canyon crashes.**
 Before running the sweep, I was sure launch-only Arm B would barely ever survive long enough to practise Woodland River (`75 s`) and River Chicane (`100 s`), and would slam straight into the rock walls. Look at the completely flat shelf between 75 and 125 seconds in the top panel above. Arm B reached the river on **226 greedy flights**, and **all 226 sailed cleanly through both canyons into Endless Forest**. Across all **1,000 greedy flights** from the four radar setups, **not a single network ever hit a river or chicane bank**. Once the canyon walls lit up cleanly on the radar, steering the gorge was effortless. Almost all crashes happened later, weaving through 108 m/s deadwood.
 
-**3. The "handicapped" short-sighted pilot crushed everyone.**
+**3. The "handicapped" short-sighted pilot beat every other neural network.**
 Arm E was supposed to be a cautionary tale proving that cutting vision from 2.8 seconds down to 1.2 seconds gets you killed at top speed. Instead, **Arm E beat my flagship 2.8-second pilot on all five independent training seeds**, clearing 300 seconds on **161 of 250 unseen flights (64.4%)**, with **145 flights still flying at six minutes**. My single strongest network (`E11`) beat 300 seconds on **41 of 50 unseen courses (82.0%)**.
 
-Why did taking away the far 1.6 seconds of vision help so much? My experiment proves the effect cleanly across every seed without pinning down the exact internal cause. Still, looking at the radar frames gives a strong clue: even at 108 m/s, 1.2 seconds still spans roughly 130 metres ahead, plenty of room to dodge, while 2.8 seconds packs over 300 metres of overlapping trunks into a tiny network. Sometimes giving an AI less horizon does not rob it of foresight; it just clears the clutter from its view.
+Why did taking away the far 1.6 seconds of vision help so much? The experiment proves the effect cleanly across every seed without pinning down the exact internal cause. Still, looking at the radar frames gives a strong clue: even at 108 m/s, 1.2 seconds still spans roughly 130 metres ahead, plenty of room to dodge, while 2.8 seconds packs over 300 metres of overlapping trunks into a tiny network. Sometimes giving an AI less horizon does not rob it of foresight; it just clears the clutter from its view.
 
 <h2 id="inside-the-flight">4. Climb inside the cockpit</h2>
 
@@ -565,7 +565,7 @@ Watching PPO play a game you built yourself is strangely unsettling. Because the
 
 <h2 id="verification-and-rematch">6. Score settled (on a technicality)</h2>
 
-To be completely sure none of these flights were a simulator hallucination, I replayed all **2,700 final test flights** (28.8 million 60 Hz frames and **57.68 million** physics substeps) back through the unmodified Unity runtime. Zero mismatches, zero drift.
+To be completely sure none of these flights were a simulator hallucination, I had Codex replay all **2,700 final test flights** (28.8 million 60 Hz frames and **57.68 million** physics substeps) back through the unmodified Unity runtime. Zero mismatches, zero drift.
 
 So technically, the GPU cleared the five-minute mark. Realistically, my son's record still stands on human hardware, with two thumbs and a phone screen, and I am pretty sure he is not intimidated by a 152,000-parameter radar pilot.
 
