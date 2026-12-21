@@ -1,5 +1,29 @@
 [
   {
+    "post": "posts/the-moving-floor-why-ppo-loses-its-footing-against-another-learner.md",
+    "media": [
+      "media/2026/12/README.md",
+      "media/2026/12/moving-floor/REPORT.md",
+      "media/2026/12/moving-floor/config.json",
+      "media/2026/12/moving-floor/king_call_check.csv",
+      "media/2026/12/moving-floor/kuhn_bots.json",
+      "media/2026/12/moving-floor/kuhn_curves.csv",
+      "media/2026/12/moving-floor/kuhn_exploitability_and_strategies.png",
+      "media/2026/12/moving-floor/kuhn_exploitability_and_strategies.svg",
+      "media/2026/12/moving-floor/kuhn_final_strategies.csv",
+      "media/2026/12/moving-floor/preflight.json",
+      "media/2026/12/moving-floor/replication.json",
+      "media/2026/12/moving-floor/rps_curves.csv",
+      "media/2026/12/moving-floor/rps_orbits.json",
+      "media/2026/12/moving-floor/rps_simplex_and_exploitability.png",
+      "media/2026/12/moving-floor/rps_simplex_and_exploitability.svg",
+      "media/2026/12/moving-floor/runtime.json",
+      "media/2026/12/moving-floor/summary.csv",
+      "media/2026/12/moving-floor/verification.json",
+      "media/2026/12/moving-floor/visits.csv"
+    ]
+  },
+  {
     "post": "posts/my-son-beat-me-at-my-own-game-the-details.md",
     "media": [
       "media/2026/12/proximity/SUPPLEMENT.md",

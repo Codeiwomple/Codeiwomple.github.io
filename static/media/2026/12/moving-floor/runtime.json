@@ -1,0 +1,245 @@
+{
+  "config_sha256": "dc8dc5b59123ab3d75185e23b0dff48659cd78b3ed11449ac788be2557928529",
+  "workers": 4,
+  "python": "3.12.10",
+  "platform": "Linux-6.16.3-76061603-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "torch": "2.9.1",
+    "numpy": "2.3.5",
+    "open_spiel": "1.6.9",
+    "matplotlib": "3.10.7"
+  },
+  "torch_build": "2.9.1+cu128",
+  "gate_seconds": 0.22582582399991225,
+  "suite_seconds": 55.02230309699962,
+  "jobs": [
+    {
+      "game": "rps",
+      "arm": "CFR",
+      "seed": null,
+      "rows": 754,
+      "seconds": 0.33680106599967985,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "CFR+",
+      "seed": null,
+      "rows": 754,
+      "seconds": 0.9557287960001304,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO",
+      "seed": 11,
+      "rows": 601,
+      "seconds": 7.963125628999933,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO",
+      "seed": 29,
+      "rows": 601,
+      "seconds": 8.154261383000176,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO",
+      "seed": 47,
+      "rows": 601,
+      "seconds": 7.84848077200013,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO",
+      "seed": 73,
+      "rows": 601,
+      "seconds": 7.904976454000007,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO",
+      "seed": 101,
+      "rows": 601,
+      "seconds": 7.169045512000139,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO_no_entropy",
+      "seed": 11,
+      "rows": 601,
+      "seconds": 7.08816077199981,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO_no_entropy",
+      "seed": 29,
+      "rows": 601,
+      "seconds": 7.359035527999822,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO_no_entropy",
+      "seed": 47,
+      "rows": 601,
+      "seconds": 7.170016411000233,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO_no_entropy",
+      "seed": 73,
+      "rows": 601,
+      "seconds": 7.170196287999715,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "rps",
+      "arm": "IPPO_no_entropy",
+      "seed": 101,
+      "rows": 601,
+      "seconds": 7.267856903000393,
+      "oracle_calls": 0,
+      "max_gaps": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "CFR",
+      "seed": null,
+      "rows": 754,
+      "seconds": 4.521469874000104,
+      "oracle_calls": 2262,
+      "max_gaps": [
+        2.983724378680108e-16,
+        1.5612511283791264e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "CFR+",
+      "seed": null,
+      "rows": 754,
+      "seconds": 5.540043322000201,
+      "oracle_calls": 2262,
+      "max_gaps": [
+        2.7755575615628914e-16,
+        1.491862189340054e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "IPPO",
+      "seed": 11,
+      "rows": 601,
+      "seconds": 17.961387213999842,
+      "oracle_calls": 1803,
+      "max_gaps": [
+        3.1456347265477677e-16,
+        3.3306690738754696e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "IPPO",
+      "seed": 29,
+      "rows": 601,
+      "seconds": 17.67668471600018,
+      "oracle_calls": 1803,
+      "max_gaps": [
+        3.3306690738754696e-16,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "IPPO",
+      "seed": 47,
+      "rows": 601,
+      "seconds": 17.51334094899994,
+      "oracle_calls": 1803,
+      "max_gaps": [
+        3.608224830031759e-16,
+        2.220446049250313e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "IPPO",
+      "seed": 73,
+      "rows": 601,
+      "seconds": 17.645180856000025,
+      "oracle_calls": 1803,
+      "max_gaps": [
+        3.3306690738754696e-16,
+        3.3306690738754696e-16
+      ]
+    },
+    {
+      "game": "kuhn",
+      "arm": "IPPO",
+      "seed": 101,
+      "rows": 601,
+      "seconds": 14.620386535999842,
+      "oracle_calls": 1803,
+      "max_gaps": [
+        3.0531133177191805e-16,
+        2.220446049250313e-16
+      ]
+    }
+  ]
+}

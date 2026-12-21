@@ -31,6 +31,7 @@ CYBER = [
     "/2022/03/18/writing-aes-in-c-fips-197/",
 ]
 SHELVES = {
+    "/series/marl-diary/": ["/2026/12/18/the-moving-floor-why-ppo-loses-its-footing-against-another-learner/"],
     "/series/rl-diary/": DIARY,
     "/series/deception-experiments/": DECEPTION,
     "/series/cybersecurity/": CYBER,

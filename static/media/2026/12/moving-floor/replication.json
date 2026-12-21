@@ -1,0 +1,11 @@
+{
+  "workers": 3,
+  "match": true,
+  "sha256": {
+    "preflight.json": "c3869601b0129701af3cc3ea8aed2dd5a71caec0dec4dc38b52c671bf0fdcbb5",
+    "rps_curves.csv": "2e71b38b4efa3f65e62193b1969fe7acbffc46ceafd21e604a41b0c3a1cebc33",
+    "kuhn_curves.csv": "fecb72619e13bf4ba7ece8cac4bee16fb952ba83036baca417f36417c5e4a069",
+    "kuhn_final_strategies.csv": "293c9b65440e498a3b2a5f0f63a6a54a5b6d1f538e4945096782261d12619c07"
+  },
+  "seconds": 63.92334568499973
+}
