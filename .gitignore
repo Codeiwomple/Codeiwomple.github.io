@@ -18,6 +18,8 @@
 !/theme/static/fonts/*.woff2
 !/theme/static/fonts/*-OFL.txt
 !/content/
+!/content/pages/
+!/content/pages/about.md
 !/content/posts/
 !/static/
 !/static/media/

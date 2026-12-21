@@ -64,6 +64,7 @@ def main():
         work = Path(working)
         content = work / "content"
         out = work / "output"
+        copy_item(ROOT / "content", content, "pages/about.md", "pages")
         for row in articles:
             copy_item(ROOT / "content", content, row["post"], "posts")
             for image in row["media"]:
@@ -87,7 +88,7 @@ def main():
         review_urls["proximity"] = "/2026/12/18/my-son-beat-me-at-my-own-game-so-i-trained-25-neural-networks/"
         review_urls["proximity/part-2"] = "/2026/12/18/my-son-beat-me-at-my-own-game-the-details/"
         redirects = {f"review/{name}": url for name, url in review_urls.items()}
-        redirects.update({"about": "/", "notes": "/"})
+        redirects["notes"] = "/"
         proximity_videos(out)
         for video in (out / "media/2026/12/proximity").glob("e11_full_*.mp4"):
             media_path = video.relative_to(out)

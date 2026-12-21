@@ -22,6 +22,7 @@
   {% if home %}<h1>{% endif %}<a class="identity" href="{{ root }}"{% if home %} aria-current="page"{% endif %}><b><i>code</i></b>iwomple</a>{% if home %}</h1>{% endif %}
   <nav aria-label="Main">
     <a href="{{ root }}#series"{% if section == 'series' %} aria-current="location"{% endif %}>Series</a>
+    <a href="{{ root }}about/"{% if section == 'about' %} aria-current="page"{% endif %}>About</a>
   </nav>
 </header>
 {% block main %}{% endblock %}

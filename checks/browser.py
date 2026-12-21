@@ -140,9 +140,13 @@ def inspect(browser, base, width):
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.on('response', lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
-    for path in ("/notes/", "/about/"):
-        page.goto(base + path, wait_until="commit")
-        page.wait_for_url(base + "/")
+    page.goto(base + "/notes/", wait_until="commit")
+    page.wait_for_url(base + "/")
+    page.get_by_role("link", name="About", exact=True).click()
+    page.wait_for_url(base + "/about/")
+    assert page.locator('.topbar nav [aria-current=page]').inner_text() == "About"
+    assert page.locator('main h1').inner_text() == "About"
+    assert page.locator('.prose blockquote strong').inner_text() == "coddiwomple"
     parent = {url: slug for slug, entries in SHELVES.items() for url in entries}
     pages = ["/", *SHELVES, "/archive/", "/feed/", *parent]
     shelf_links = {}
@@ -150,8 +154,9 @@ def inspect(browser, base, width):
         page.goto(base + route, wait_until="domcontentloaded")
         page.evaluate("document.fonts.ready")
         assert page.locator('link[rel=canonical]').get_attribute('href') == ORIGIN + route
-        assert page.locator('.topbar nav a').all_text_contents() == ['Series']
-        assert not page.locator('a[href$="/notes/"], a[href$="/about/"]').count()
+        assert page.locator('.topbar nav a').all_text_contents() == ['Series', 'About']
+        assert routes(page, '.topbar nav a')[-1] == '/about/'
+        assert not page.locator('a[href$="/notes/"]').count()
         assert routes(page,'.foot a') == ['/feed/','/archive/']
         assert not page.locator('.archive-banner').count()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), route

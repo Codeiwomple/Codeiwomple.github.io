@@ -22,7 +22,9 @@ DEFAULT_METADATA = {"category": "Notes"}
 FEED_SAVE_AS = "feed/index.html"
 ARTICLE_PATHS = ["posts"]
 STATIC_PATHS = ["media"]
-PAGE_PATHS = []
+PAGE_PATHS = ["pages"]
+PAGE_URL = "{slug}/"
+PAGE_SAVE_AS = PAGE_URL + "index.html"
 ARTICLE_URL = "{date:%Y}/{date:%m}/{date:%d}/{slug}/"
 ARTICLE_SAVE_AS = ARTICLE_URL + "index.html"
 AUTHOR_SAVE_AS = CATEGORY_SAVE_AS = TAG_SAVE_AS = ""
