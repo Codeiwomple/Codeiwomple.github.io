@@ -46,8 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/907864118 > marl.zip
-          echo '972f564fb155b3f9358ee2bdfea00566528ec84eb82370cf944bafcc39c80f63  marl.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/928076872 > marl.zip
+          echo 'ea38bace1bf11bde08958c01456cba7cb1d3a73bf59d13a1f2e245d7e6347a95  marl.zip' | sha256sum --check
           unzip -q marl.zip -d marl
           for slug in marl-diary moving-floor marl-interlude-01 leaving-the-lookup-table; do
             grep -q 'noindex,nofollow' "marl/$slug/index.html"
