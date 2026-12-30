@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<title>Two Jacks</title>
+<defs>
+  <pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#176365" stroke-width=".8"/></pattern>
+  <path id="card" d="M-23-39H23Q28-39 28-34V34Q28 39 23 39H-23Q-28 39-28 34V-34Q-28-39-23-39Z"/>
+  <path id="j" d="M-3-14H14M8-14V6C8 18-10 18-10 6" stroke-width="5"/>
+</defs>
+<ellipse cx="81" cy="93" rx="52" ry="5" fill="url(#h)" stroke="none"/>
+<g transform="translate(57 52) rotate(-15)">
+  <use href="#card" fill="#d2e7df"/><rect x="-23" y="-34" width="46" height="68" rx="2" stroke="#176365" stroke-width="1"/>
+  <use href="#j"/><path d="M-15-28l5 6-5 6-5-6z" fill="#176365" stroke="none"/>
+</g>
+<g transform="translate(102 52) rotate(12)">
+  <use href="#card" fill="#fbf9f2"/><rect x="-23" y="-34" width="46" height="68" rx="2" stroke="#b84a39" stroke-width="1"/>
+  <use href="#j" stroke="#b84a39"/><path d="M-15-28l5 6-5 6-5-6zM15 28l5-6-5-6-5 6z" fill="#b84a39" stroke="none"/>
+</g></svg>

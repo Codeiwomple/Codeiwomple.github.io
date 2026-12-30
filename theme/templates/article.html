@@ -35,7 +35,7 @@
       <time datetime="{{ article.date.isoformat() }}">{{ article.date.strftime('%d %B %Y') }}</time>
     </div>
     {% set entries = article.content | contents %}
-    {% if entries %}
+    {% if entries and article.metadata.get('show_contents') != 'no' %}
     <details class="contents">
       <summary>Contents</summary>
       <nav aria-label="In this article">
