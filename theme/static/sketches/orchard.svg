@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 104" fill="none" stroke="#132d3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<title>Fruit trees in the orchard</title>
+<defs>
+<g id="tree">
+<path fill="#f8f7f2" d="M-3 0l1-33-10-14 12 9 12-10-10 16L3 0Z"/>
+<path fill="#e1eee4" d="M-4-34C-21-26-31-42-23-54Q-26-68-13-71C-7-87 12-84 15-68Q29-65 24-50C33-37 14-27 4-34L0-30Z"/>
+<path d="M0-22V-46M0-39l-10-9M0-34l12-10M-18-57q-1-7 6-8" stroke="#176365"/>
+<g fill="#bc5237" stroke-width="1.3"><circle cx="-14" cy="-51" r="4"/><circle cx="0" cy="-68" r="4"/><circle cx="14" cy="-54" r="4"/></g>
+</g>
+</defs>
+<path d="M9 91q66-5 142 0M38 96h34m23-1h15"/>
+<use href="#tree" transform="translate(35 89) scale(.8)"/><use href="#tree" transform="translate(124 89) scale(.84)"/><use href="#tree" transform="translate(79 92)"/>
+</svg>

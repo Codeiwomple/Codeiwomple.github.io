@@ -1,5 +1,18 @@
 [
   {
+    "post": "posts/can-private-harvesters-protect-a-shared-orchard.md",
+    "media": [
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/clock.html",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/crossover.png",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/crossover.svg",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/enforcement.html",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/local-tags.html",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/orchard.js",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/phase_diagram.svg",
+      "media/2026/12/can-private-harvesters-protect-a-shared-orchard/viewer.html"
+    ]
+  },
+  {
     "post": "posts/leaving-the-lookup-table.md",
     "media": [
       "media/2026/12/leaving-the-lookup-table/deep_cfr.png",
