@@ -62,6 +62,10 @@ body:has(.orchard-zoom[open]){overflow:hidden}
 .study .modes button:focus-visible{outline:2px solid currentColor}
 .prose>table :is(th,td){min-width:0;overflow-wrap:normal;line-height:1.35}
 @media(max-width:480px){.prose>table :is(th,td){padding:.55em .32em;font-size:13px}}
+.prose>table:last-of-type{overscroll-behavior-x:contain}
+.prose>table:last-of-type th{min-width:8em}
+.prose>table:last-of-type th:nth-child(2),.prose>table:last-of-type th:nth-child(3){min-width:11em}
+.prose>table:last-of-type th:last-child{min-width:20em}
 </style>
 
 [Entry 02](../../20/leaving-the-lookup-table/) ended with neural networks handling Leduc Poker and Liar's Dice, though the lab harness was still quietly walking complete game trees behind the scenes to grade them. For this entry, I wanted to drop two crutches at once. The first was zero-sum play, where every chip one player wins comes straight out of the other's pocket. The second was exact tree enumeration.
@@ -70,7 +74,7 @@ This time I gave four agents a shared orchard. Each agent gets a point for every
 
 **Can four independent learners find a way to keep the orchard productive when each gets paid only for what it picks?** And if they do, what happens when a stranger turns up who has no intention of playing along?
 
-I wanted to keep track of how much of any apparent cooperation I had quietly written into the rules.
+Whenever behaviour looked clever or broken, I wanted to know whether the agents had discovered something on their own, or were simply following the exact arithmetic I had built into the world.
 
 ## What is the fifth fruit worth?
 
@@ -92,7 +96,7 @@ I would much rather live in the first orchard than the last. But if the other th
 
 I then trained four agents using Independent PPO (IPPO) across five locked seeds (`11, 29, 47, 73, 101`) after calibrating on excluded seed `137`. Each seat had separate actor and critic networks (`2 × 64` ReLU layers with LayerNorm before the output, carrying forward the Entry 02 lesson), seeing a local 5 × 5 view, its position, remaining time, global stock fraction, and recent harvest rate.
 
-No parameters, rewards, or observations were pooled. The full baseline and probe training batch ran 36.48 million sampled joint transitions on CPU in under five minutes.
+No parameters, rewards, or observations were pooled. The full baseline and its later exploiter tests ran 36.48 million sampled joint transitions on CPU in under five minutes.
 
 **Bare IPPO emptied all 1,000 held-out orchards.** The median game ran out of fruit at step 15. I had given the agents another 185 steps to walk around an empty grid.
 
@@ -104,7 +108,9 @@ I went back to the first ten updates. I froze three actors, swapped in the fourt
 
 In **200 out of 200 comparisons**, the updated player gained fruit and its partners collectively lost fruit. The average gain was 1.10 fruit. The other three lost 1.37 between them.
 
-When I put all four updated players back together, harvest per agent fell from 12.37 to 9.95 over those ten updates. Yet the discounted return they were chasing rose from 6.75 to 8.84. I could see why they rushed. I still wanted to know whether making them more patient would help.
+When I put all four updated players back together, harvest per agent fell from 12.37 to 9.95 over those ten updates. Yet the discounted return they were chasing rose from 6.75 to 8.84.
+
+Bare IPPO wasn't broken. Under private rewards, stripping the orchard faster *was* progress according to the discounted return it was optimising. To separate impatience from the externality itself, I checked what happened when I changed the discount and the payout.
 
 ## What happens when the clock stops?
 
@@ -119,7 +125,7 @@ Patience bought the private teams 0.62 extra fruit. Every orchard still emptied.
 
 The pooled team kept patches at peak regrowth for 90.1% of patch observations through step 150. Then, in over half the games, the orchard emptied in the final 20 moves. Standing fruit is worth nothing when the episode ends.
 
-I wanted to know whether the agents were using that deadline. Halfway through the episode I froze just the clock they could see. The game itself kept running. Follow the two lines for the discounted pooled team (C), especially after step 180.
+I wanted to know whether the agents were using that deadline. Halfway through the episode I froze just the clock they could see. The game itself kept running. With team `C` (discounted, pooled harvest) selected in the chart, follow the two lines after step 180.
 
 <div class="orchard-extra"><iframe title="Clock experiment and incentive comparisons" loading="lazy" height="820" src="../../../../media/2026/12/can-private-harvesters-protect-a-shared-orchard/clock.html?embedded=3"></iframe></div>
 
@@ -144,6 +150,8 @@ To verify that the networks and local sensors *could* learn restraint under priv
 That one charge changed the result on all five seeds. The teams collected **89.82 fruit** on average with zero collapses. I also trained teams with the same charge and the option to tag a neighbour, temporarily stopping them from picking. They collected 87.21 fruit and kept every orchard alive too.
 
 I replaced the fourth player with a stranger trained under the same rule on a different seed. Without tags, 90.0% of games stayed productive. With tags, 94.5% did. The newcomers shared patches with residents more often and yield fell by 14.2% and 12.0% respectively. The convention travelled reasonably well between teams who shared its incentives.
+
+The `-1.5` charge produced restraint on every seed, but I had written the five-fruit rule straight into the reward. At `β = 1.5`, making restraint pay against restrained partners gave independent learners no guarantee of finding it.
 
 ## What if the newcomer ignores the charge?
 
@@ -212,9 +220,14 @@ No setting cleared all three tests, so I stopped before another neural sweep. Th
 
 I can get four independent learners to keep an orchard productive. I can even swap in a stranger, provided the stranger shares the same incentive. **I haven't shown that four players paid only for their own harvest can learn to protect it against a selfish newcomer.**
 
-I put the value of the group harvest into one reward and the five-fruit rule into another. I didn't tell anyone when to start stripping the trees. Freezing the clock was what let me separate those two parts of the story.
+| Experiment | Supplied by design | Predicted on paper | What actually happened |
+| :--- | :--- | :--- | :--- |
+| **Baseline & probes** | Regrowth dilemma, 200-step horizon, local 5 × 5 view | Restrained scripts beat greedy ones. Private IPPO collapses. | Bare IPPO emptied 1,000/1,000 orchards (median step 15, `38.01` fruit). The selfish probe still gained `+4.38` fruit. |
+| **Incentives & clock** | Private vs. pooled fruit, `γ = 0.99` vs. `1.00`, `λ = 0.95` vs. `1.00`, visible clock | Removing the discount leaves the externality intact. Pooling rewards regrowth. | Private `γ = 1.00` still saw `100%` collapse. Pooled `γ = 0.99` hit `100.29` fruit with endgame stripping. Freezing the clock cut collapse from `61.52%` to `0.16%`. Raising `λ` to `1.00` cost `9.68` fruit on average, with losses on 5/5 seeds. |
+| **Preferences & tags** | Inequity aversion (`β = 0.6`, `1.5`), local 4-turn tags, `-1.5` charge below five fruit | `β = 1.5` reverses the gain from defection against restraint. The charge sustains stock. | Scripted defection lost `1.36` at `β = 1.5`, yet 5/5 PPO teams collapsed (`38.04` fruit). The charge worked on 5/5 seeds (`89.82`) and with swaps, then saw `97.3%` collapse against a selfish probe. Residents lacked a timely tag for `91.5%` of losses. Tags gave the visitor `+1.98` fruit. |
+| **Private policing** | 96 settings for reach, bans, cost, marks and targeting. Class B protected unmarked players. | Longer reach and bans deter greed. Unrestricted tags invite mugging, wide reach invites free-riding. | Range 5 and a 48-turn ban cut collapse against Greedy from `95.94%` to `0.12%`. Mugging paid in 48/48 Class A settings (`+4.11` at that reach and ban). Skipping duplicate tags paid `+0.0331` in Class B. I stopped before neural training. |
 
-The policing experiment left me with a different distinction. I could make it worthwhile to stop a greedy player. I couldn't make it worthwhile for two neighbours to spend a turn doing the same job. And in the neural runs the visitor was often out of sight altogether.
+I had strong control whenever I paid directly for the outcome I wanted, and freezing the clock let me separate the rules I supplied from the endgame stripping the networks discovered on their own. Even with the incentives in place, changing GAE `λ` cost nearly ten fruit under the same objective, all five teams missed the restrained outcome that fairness made viable on paper, and policing broke down through blindness, mugging and duplicate effort.
 
 That leaves me wondering whether players could take turns, or keep a threat of enforcement alive if they met the occasional defector during training. Both questions run into **partial observability and communication**.
 
