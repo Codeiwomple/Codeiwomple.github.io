@@ -46,8 +46,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/978359013 > marl.zip
-          echo 'e000c12e4616afb328e13b667ec4bc6edc3dc0fb2e098773fc34c6465dc98287  marl.zip' | sha256sum --check
+          gh api -H 'Accept: application/octet-stream' repos/Codeiwomple/Codeiwomple.github.io/releases/assets/978404498 > marl.zip
+          echo '02b1cff97a620e914a6cbc95d7d8e498d785c61c3d10e87b18e81a0d53aea25c  marl.zip' | sha256sum --check
           unzip -q marl.zip -d marl
           for slug in marl-diary moving-floor marl-interlude-01 leaving-the-lookup-table can-private-harvesters-protect-a-shared-orchard; do
             grep -q 'noindex,nofollow' "marl/$slug/index.html"
